@@ -1,0 +1,79 @@
+## 重要!!!此wiki以最新版本為主
+## 請事先準備好1隻正版帳號，並清空身上物品，站在卸盒機前面，然後下線<br>
+## 之後開啟[McHateBot] 輸入/m [BotID] start 即可開始卸盒
+## 重要!!!重要!!!重要!!!一定要看完此wiki
+### 操作說明:
+```
+1.請先使用記事本軟體(notepad++或其他軟體)開啟[config.json]
+2.依照上面的指示依序填入對應的資料(如不會填寫，下面有詳細介紹，記得要存檔)
+3.開啟[McHateBot]
+----------------(以下microsoft認證須看)-------------------
+4.第1次啟動[McHateBot]時，會需要認證，所以開啟後前往https://www.microsoft.com/link並登入帳戶
+5.依照黑窗上面的認證碼輸入至網站
+6.並點選同意後即可關閉網頁
+7.重啟McHateBot即可使用
+```
+### 指令說明:
+```
+指令列表: 以下[BotID]請輸入作為bot的MinecraftID
+         以下指令皆須在指令白名單內才能輸入
+
+/tpa <BotID>                 將您傳送至bot旁邊
+/tpahere <BotID>             將bot傳送至您的所在位置
+/m <BotID> <money/coin>      查詢bot目前持有金額
+/m <BotID> pay ID $          將bot身上的錢轉帳給指定ID
+/m <BotID> <payall/payAll>   將bot身上的所有錢轉帳給自己
+/m <BotID> start             開始存綠寶石
+/m <BotID> about             關於作者
+/m <BotID> help              獲取指令幫助
+/m <BotID> version           獲取當前版本號
+/m <BotID> exit              關閉bot
+```
+### config.json:
+```
+注意:"雙引號"及"[]"和","缺一不可
+{
+  "ip": "jp.mcfallout.net",                 伺服器IP:
+  "port": "25565",                          port:
+  "username": "Minecraft帳號",               Minecraft帳號:請覆蓋(Minecraft帳號)字樣，並填入您的電子郵件
+  "password": "Minecraft密碼",               Minecraft密碼:請覆蓋(Minecraft密碼)字樣，並填入您的密碼
+  "auth": "microsoft",                      驗證方式:還沒轉移帳號就填"mojang"
+  "whitelist": ["指令白名單ID"]              指令白名單: 如需開給多人權限，請輸入["ID1","ID2","ID3"....]
+}
+如格式已經跑掉，請複製以下文字並覆蓋config.json裡的所有內容後，重新輸入
+{
+  "ip": "jp.mcfallout.net",                 
+  "port": "25565",                          
+  "username": "Minecraft帳號",               
+  "password": "Minecraft密碼",               
+  "auth": "microsoft",                      
+  "whitelist": ["指令白名單ID"]             
+}
+```
+### settings.json:
+```
+{
+  "waiting_for_tp_delayTime": "10000",           等待TP的毫秒數(1000 = 1秒)
+  "waiting_for_transfer_delayTime": "10000",     等待轉帳的毫秒數(1000 = 1秒)
+  "store_emerald_cycle_delayTime": "3000",       存綠寶石的循環時間(1000 = 1秒) 建議不要調太低，黑窗會報錯但還是可以正常運作
+  "store_emerald_check_times": "10"              檢查是否有界伏盒，超過指定次數結束卸盒(建議不要調太低，可能會因為伺服器卡頓造成誤判)                                 
+}
+如格式已經跑掉，請複製以下文字並覆蓋settings.json裡的所有內容後，重新輸入
+{
+  "waiting_for_tp_delayTime": "10000",
+  "waiting_for_transfer_delayTime": "10000",
+  "store_emerald_cycle_delayTime": "3000",
+  "store_emerald_check_times": "10"
+}
+```
+### 免責聲明:
+```
+此bot不能使用在任何商業用途上，否則未來將不再繼續更新。
+此bot並無任何病毒及後門，如有疑慮，可自行編譯其原始碼。
+有任何bug或建議，歡迎使用github issue
+或私訊DC:I-love-minecraft#2437
+
+此bot為開源bot:https://github.com/Forever-Hate/McHateBot
+歡迎提供意見
+```
+[回首頁](https://github.com/Forever-Hate/McHateBot/wiki)
