@@ -1,6 +1,6 @@
 ## 重要!!!此wiki以最新版本為主
-## 請事先準備好1隻正版帳號，並清空身上物品，站在卸盒機前面，然後下線<br>
-## 之後開啟[McHateBot] 輸入/m [BotID] start 即可開始卸盒
+## 請事先準備好1隻正版帳號，並手拿劍，站在突襲塔打怪地點，然後下線<br>
+## 之後開啟[McHateBot] 輸入/m [BotID] attack 開始打怪
 ## 重要!!!重要!!!重要!!!一定要看完此wiki
 ### 操作說明:
 ```
@@ -20,10 +20,8 @@
 
 /tpa <BotID>                 將您傳送至bot旁邊
 /tpahere <BotID>             將bot傳送至您的所在位置
-/m <BotID> <money/coin>      查詢bot目前持有金額
-/m <BotID> pay ID $          將bot身上的錢轉帳給指定ID
-/m <BotID> <payall/payAll>   將bot身上的所有錢轉帳給自己
-/m <BotID> start             開始存綠寶石
+/m <BotID> attack            開始打怪
+/m <BotID> exp               查詢當前bot持有經驗
 /m <BotID> about             關於作者
 /m <BotID> help              獲取指令幫助
 /m <BotID> version           獲取當前版本號
@@ -53,17 +51,19 @@
 ### settings.json:
 ```
 {
-  "waiting_for_tp_delayTime": "10000",           等待TP的毫秒數(1000 = 1秒)
-  "waiting_for_transfer_delayTime": "10000",     等待轉帳的毫秒數(1000 = 1秒)
-  "store_emerald_cycle_delayTime": "3000",       存綠寶石的循環時間(1000 = 1秒) 建議不要調太低，黑窗會報錯但還是可以正常運作
-  "store_emerald_check_times": "10"              檢查是否有界伏盒，超過指定次數結束卸盒(建議不要調太低，可能會因為伺服器卡頓造成誤判)                                 
+  "attack": true,                                                           是否開始打怪，原則上無需調整
+  "health": false,                                                          是否在後台顯示怪物當前血量訊息，原則上最好不要調整
+  "mob_list": ["witch","vindicator","vex","pillager","evoker"],             預設為突襲怪物，如果要刷其他種類的塔，可自行增減
+                                                                            新增格式為:"怪物小寫名稱" ex "zombie"，如有複數個記得增加逗號(,)隔開
+  "Interval": "250"                                                         打怪循環時間(1000 = 1秒)，可以再自行測試調整
+                                                                            自己測過再調低會一直被踢
 }
 如格式已經跑掉，請複製以下文字並覆蓋settings.json裡的所有內容後，重新輸入
 {
-  "waiting_for_tp_delayTime": "10000",
-  "waiting_for_transfer_delayTime": "10000",
-  "store_emerald_cycle_delayTime": "3000",
-  "store_emerald_check_times": "10"
+  "attack": true,
+  "health": false,
+  "mob_list": ["witch","vindicator","vex","pillager","evoker"],
+  "Interval": "250"
 }
 ```
 ### 免責聲明:
@@ -73,7 +73,7 @@
 有任何bug或建議，歡迎使用github issue
 或私訊DC:I-love-minecraft#2437
 
-此bot為開源bot:https://github.com/Forever-Hate/McHateBot
+此bot為開源bot:https://github.com/Forever-Hate/McHateBot_2
 歡迎提供意見
 ```
-[回首頁](https://github.com/Forever-Hate/McHateBot/wiki)
+[回首頁](https://github.com/Forever-Hate/McHateBot_2/wiki)
