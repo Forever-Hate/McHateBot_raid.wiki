@@ -24,6 +24,9 @@
 /tpahere <BotID>             將bot傳送至您的所在位置
 /m <BotID> attack            開始打怪
 /m <BotID> exp               查詢當前bot持有經驗
+/m <BotID> exchange <數量>   將bot經驗換成對應數量界伏盒數量並丟出
+/m <BotID> totem             查詢當前bot持有不死圖騰數量
+/m <BotID> throw             丟棄身上垃圾
 /m <BotID> about             關於作者
 /m <BotID> help              獲取指令幫助
 /m <BotID> version           獲取當前版本號
@@ -58,15 +61,24 @@
   "mob_list": ["witch","vindicator","vex","pillager","evoker"],             預設為突襲怪物，如果要刷其他種類的塔，可自行增減
                                                                             新增格式為:"怪物小寫名稱" ex "zombie"，如有複數個記得增加逗號(,)隔開
                                                       
-  "Interval": "250"                                                         打怪循環時間(1000 = 1秒)，可以再自行測試調整
-                                                                            自己測過再調低會一直被踢
+  "Interval": "250",                                                         打怪循環時間(1000 = 1秒)，可以再自行測試調整
+                                                                             自己測過再調低會一直被踢
+  "stayItem_list": ["totem_of_undying","netherite_sword","shulker_box"],     bot身上留存的物品，如想新增"牛排"，格式如下:
+                                                                             ["XXX","XXX","XXX","cooked_beef"]               
+  "enable_exchange_shulker_box_logs": true,                                  是否紀錄界伏盒兌換紀錄
+  "enable_trade_announcement": true,                                         是否啟用交易頻道宣傳
+  "trade_content": "$XXX"                                                    交易頻道宣傳內容(需自行加上"$"字號)
 }
 如格式已經跑掉，請複製以下文字並覆蓋settings.json裡的所有內容後，重新輸入
 {
   "attack": true,
   "health": false,
   "mob_list": ["witch","vindicator","vex","pillager","evoker"],
-  "Interval": "250"
+  "Interval": "250",
+  "stayItem_list": ["totem_of_undying","netherite_sword","shulker_box"],
+  "enable_exchange_shulker_box_logs": true,
+  "enable_trade_announcement": true,
+  "trade_content": "XXX"
 }
 ```
 ### 免責聲明:
