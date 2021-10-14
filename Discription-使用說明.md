@@ -59,6 +59,8 @@
 ### settings.json:
 ```
 {
+  "forward_ID":"XXX",                                                       訊息轉發的ID
+  "forward_DC_ID:"XXX",                                                     當轉發的ID不在線上時會發的DC_ID
   "attack": true,                                                           是否開始打怪，原則上無需調整
   "health": false,                                                          是否在後台顯示怪物當前血量訊息，原則上最好不要調整
   "mob_list": ["witch","vindicator","vex","pillager","evoker"],             預設為突襲怪物，如果要刷其他種類的塔，可自行增減
@@ -70,10 +72,13 @@
                                                                              ["XXX","XXX","XXX","cooked_beef"]               
   "enable_exchange_shulker_box_logs": true,                                  是否紀錄界伏盒兌換紀錄
   "enable_trade_announcement": true,                                         是否啟用交易頻道宣傳
-  "trade_content": "$XXX"                                                    交易頻道宣傳內容(需自行加上"$"字號)
+  "trade_content": ["$XXX"]                                                  訊息內容(記得打上[$]) 
+                                                                             如需新增宣傳訊息，請輸入["訊息1","訊息2","訊息3"....]  
 }
 如格式已經跑掉，請複製以下文字並覆蓋settings.json裡的所有內容後，重新輸入
 {
+  "forward_ID":"XXX",                          
+  "forward_DC_ID:"XXX",                          
   "attack": true,
   "health": false,
   "mob_list": ["witch","vindicator","vex","pillager","evoker"],
@@ -81,7 +86,7 @@
   "stayItem_list": ["totem_of_undying","netherite_sword","shulker_box"],
   "enable_exchange_shulker_box_logs": true,
   "enable_trade_announcement": true,
-  "trade_content": "XXX"
+  "trade_content": ["$XXX"]
 }
 ```
 ### 免責聲明:
