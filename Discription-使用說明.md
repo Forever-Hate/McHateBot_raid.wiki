@@ -23,9 +23,11 @@
 /tpa <BotID>                 將您傳送至bot旁邊
 /tpahere <BotID>             將bot傳送至您的所在位置
 /m <BotID> attack            開始打怪
+/m <BotID> cmd <文字或指令>   透過bot發送訊息或指令
 /m <BotID> exp               查詢當前bot持有經驗
 /m <BotID> exchange <數量>   將bot經驗換成對應數量界伏盒數量並丟出
                              重要!!!如需使用請事先留存在bot身上1組及1個的界伏盒
+/m <BotID> switch            切換宣傳文字(預設宣傳第1種)目前不做記憶功能，之後考慮新增
 /m <BotID> totem             查詢當前bot持有不死圖騰數量
 /m <BotID> throw             丟棄身上垃圾
 /m <BotID> about             關於作者
