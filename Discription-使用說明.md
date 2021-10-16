@@ -27,6 +27,7 @@
 /m <BotID> exp               查詢當前bot持有經驗
 /m <BotID> exchange <數量>   將bot經驗換成對應數量界伏盒數量並丟出
                              重要!!!如需使用請事先留存在bot身上1組及1個的界伏盒
+                             目前有可能因為[伺服器延遲]而被吃掉，盡量以組為單位兌換並少量多次兌換，避免被吃
 /m <BotID> switch            切換宣傳文字(預設宣傳第1種)目前不做記憶功能，之後考慮新增
 /m <BotID> totem             查詢當前bot持有不死圖騰數量
 /m <BotID> throw             丟棄身上垃圾
@@ -72,6 +73,8 @@
                                                                              ["XXX","XXX","XXX","cooked_beef"]               
   "enable_exchange_shulker_box_logs": true,                                  是否紀錄界伏盒兌換紀錄
   "enable_trade_announcement": true,                                         是否啟用交易頻道宣傳
+  "trade_announce_cycleTime": "605000",                                      宣傳循環時間(1000 = 1秒)
+  "enable_trade_content_cycle": true,                                        是否啟用宣傳訊息循環放送 
   "trade_content": ["$XXX"]                                                  訊息內容(記得打上[$]) 
                                                                              如需新增宣傳訊息，請輸入["訊息1","訊息2","訊息3"....]  
 }
@@ -86,6 +89,8 @@
   "stayItem_list": ["totem_of_undying","netherite_sword","shulker_box"],
   "enable_exchange_shulker_box_logs": true,
   "enable_trade_announcement": true,
+  "trade_announce_cycleTime": "605000",
+  "enable_trade_content_cycle": true,
   "trade_content": ["$XXX"]
 }
 ```
