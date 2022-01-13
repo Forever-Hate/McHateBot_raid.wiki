@@ -22,7 +22,6 @@
 
 /tpa <BotID>                 將您傳送至bot旁邊
 /tpahere <BotID>             將bot傳送至您的所在位置
-/m <BotID> attack            開始打怪
 /m <BotID> cmd <文字或指令>   透過bot發送訊息或指令
 /m <BotID> exp               查詢當前bot持有經驗
 /m <BotID> exchange <數量>   將bot經驗換成對應數量界伏盒數量並丟出
@@ -62,8 +61,8 @@
 {
   "forward_ID":"XXX",                                                       訊息轉發的ID
   "forward_DC_ID:"XXX",                                                     當轉發的ID不在線上時會發的DC_ID
-  "attack": true,                                                           是否開始打怪，原則上無需調整
-  "health": false,                                                          是否在後台顯示怪物當前血量訊息，原則上最好不要調整
+  "attack": true,                                                           是否開始打怪，原則上無需調整(true:啟用 false:不啟用)
+  "health": false,                                                          是否在後台顯示怪物當前血量訊息，原則上最好不要調整(true:啟用 false:不啟用)
   "mob_list": ["witch","vindicator","vex","pillager","evoker"],             預設為突襲怪物，如果要刷其他種類的塔，可自行增減
                                                                             新增格式為:"怪物小寫名稱" ex "zombie"，如有複數個記得增加逗號(,)隔開
                                                       
@@ -71,14 +70,15 @@
                                                                              自己測過再調低會一直被踢
   "stayItem_list": ["totem_of_undying","netherite_sword","shulker_box"],     bot身上留存的物品，如想新增"牛排"，格式如下:
                                                                              ["XXX","XXX","XXX","cooked_beef"]               
-  "enable_exchange_shulker_box_logs": true,                                  是否紀錄界伏盒兌換紀錄
-  "enable_trade_announcement": true,                                         是否啟用交易頻道宣傳
+  "enable_exchange_shulker_box_logs": true,                                  是否紀錄界伏盒兌換紀錄(true:啟用 false:不啟用)
+  "enable_trade_announcement": true,                                         是否啟用交易頻道宣傳(true:啟用 false:不啟用)
   "trade_announce_cycleTime": "605000",                                      宣傳循環時間(1000 = 1秒)
-  "enable_trade_content_cycle": true,                                        是否啟用宣傳訊息循環放送
+  "enable_trade_content_cycle": true,                                        是否啟用宣傳訊息循環放送(true:啟用 false:不啟用)
   "content_skip_count": "1",                                                 第1則訊息隔幾次放送1次，如需正常循環，請設定為"1"
                                                                              使用前提:[開啟宣傳循環放送] 
-  "trade_content": ["$XXX"]                                                  訊息內容(記得打上[$]) 
-                                                                             如需新增宣傳訊息，請輸入["訊息1","訊息2","訊息3"....]  
+  "trade_content": [["",""],["",""]],                                        訊息內容(記得打上[$]) 
+                                                                             如需新增宣傳訊息，請輸入[["1-1","1-2"],["2-1","2-2"]]  
+   "clear_reply_id_delay_time": 600000                                       清除回覆訊息的ID(1000 = 1秒)
 }
 如格式已經跑掉，請複製以下文字並覆蓋settings.json裡的所有內容後，重新輸入
 {
@@ -94,7 +94,8 @@
   "trade_announce_cycleTime": "605000",
   "enable_trade_content_cycle": true,
   "content_skip_count": "1", 
-  "trade_content": ["$XXX"]
+  "trade_content": [["",""],["",""]],                                        
+  "clear_reply_id_delay_time": 600000
 }
 ```
 ### 免責聲明:
