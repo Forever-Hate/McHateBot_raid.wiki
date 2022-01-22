@@ -66,15 +66,16 @@
   "mob_list": ["witch","vindicator","vex","pillager","evoker"],             預設為突襲怪物，如果要刷其他種類的塔，可自行增減
                                                                             新增格式為:"怪物小寫名稱" ex "zombie"，如有複數個記得增加逗號(,)隔開
                                                       
-  "Interval": 250,                                                         打怪循環時間(1000 = 1秒)，可以再自行測試調整
+  "Interval": 250,                                                           打怪循環時間(1000 = 1秒)，可以再自行測試調整
                                                                              自己測過再調低會一直被踢
   "stayItem_list": ["totem_of_undying","netherite_sword","shulker_box"],     bot身上留存的物品，如想新增"牛排"，格式如下:
-                                                                             ["XXX","XXX","XXX","cooked_beef"]               
+                                                                             ["XXX","XXX","XXX","cooked_beef"]
+  "discarditem_cycleTime": 10000,                                            間隔多久時間丟垃圾(1000 = 1秒)
   "enable_exchange_shulker_box_logs": true,                                  是否紀錄界伏盒兌換紀錄(true:啟用 false:不啟用)
   "enable_trade_announcement": true,                                         是否啟用交易頻道宣傳(true:啟用 false:不啟用)
   "trade_announce_cycleTime": 605000,                                        宣傳循環時間(1000 = 1秒)
   "enable_trade_content_cycle": true,                                        是否啟用宣傳訊息循環放送(true:啟用 false:不啟用)
-  "content_skip_count": 1,                                                   第1則訊息隔幾次放送1次，如需正常循環，請設定為"1"
+  "content_skip_count": 1,                                                   第1則訊息隔幾次放送1次，如需正常循環，請設定為1
                                                                              使用前提:[開啟宣傳循環放送] 
   "trade_content": [["",""],["",""]],                                        訊息內容(記得打上[$]) 
                                                                              如需新增宣傳訊息，請輸入[["1-1","1-2"],["2-1","2-2"]]  
@@ -89,6 +90,7 @@
   "mob_list": ["witch","vindicator","vex","pillager","evoker"],
   "Interval": 250,
   "stayItem_list": ["totem_of_undying","netherite_sword","shulker_box"],
+  "discarditem_cycleTime": 10000,
   "enable_exchange_shulker_box_logs": true,
   "enable_trade_announcement": true,
   "trade_announce_cycleTime": 605000,
