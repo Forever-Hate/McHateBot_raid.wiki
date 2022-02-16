@@ -27,7 +27,6 @@
                              重要!!!如需使用請事先留存在bot身上1組及1個的界伏盒
                              目前有可能因為[伺服器延遲]而被吃掉，盡量以組為單位並少量多次兌換，避免被吃
 /m <BotID> switch            切換宣傳文字
-/m <BotID> totem             查詢當前bot持有不死圖騰數量
 /m <BotID> throw             丟棄身上垃圾
 /m <BotID> about             關於作者
 /m <BotID> help              獲取指令幫助
@@ -58,48 +57,115 @@
 ### settings.json:
 ```
 {
-  "forward_ID":"XXX",                                                       訊息轉發的ID
-  "forward_DC_ID:"XXX",                                                     當轉發的ID不在線上時會發的DC_ID
-  "attack": true,                                                           是否開始打怪，原則上無需調整(true:啟用 false:不啟用)
-  "health": false,                                                          是否在後台顯示怪物當前血量訊息，原則上最好不要調整(true:啟用 false:不啟用)
-  "mob_list": ["witch","vindicator","vex","pillager","evoker"],             預設為突襲怪物，如果要刷其他種類的塔，可自行增減
-                                                                            新增格式為:"怪物小寫名稱" ex "zombie"，如有複數個記得增加逗號(,)隔開
+  "forward_ID":"XXX",                                                        訊息轉發的ID
+
+  "forward_DC_ID:"XXX",                                                      當轉發ID不在線上時會發的DC_ID(請輸入DC數字ID)
+
+  "attack": true,                                                            是否開始打怪，原則上無需調整(true:啟用 false:不啟用)
+
+  "health": false,                                                           是否在後台顯示怪物當前血量訊息，原則上最好不要調整(true:啟用 false:不啟用)
+
+  "mob_list": ["witch","vindicator","vex","pillager","evoker"],              預設為突襲怪物，如果要刷其他種類的塔，可自行增減
+                                                                             新增格式為:"怪物小寫名稱" ex "zombie"，如有複數個記得增加逗號(,)隔開
                                                       
   "Interval": 250,                                                           打怪循環時間(1000 = 1秒)，可以再自行測試調整
                                                                              自己測過再調低會一直被踢
+
+  "check_raid_cycleTime": 30000,                                             間隔多久時間偵測突襲是否中斷(1000 = 1秒)，可以再自行測試調整
+
   "stayItem_list": ["totem_of_undying","netherite_sword","shulker_box"],     bot身上留存的物品，如想新增"牛排"，格式如下:
                                                                              ["XXX","XXX","XXX","cooked_beef"]
+
   "discarditem_cycleTime": 10000,                                            間隔多久時間丟垃圾(1000 = 1秒)
+
   "enable_exchange_shulker_box_logs": true,                                  是否紀錄界伏盒兌換紀錄(true:啟用 false:不啟用)
+
   "enable_trade_announcement": true,                                         是否啟用交易頻道宣傳(true:啟用 false:不啟用)
+
   "trade_announce_cycleTime": 605000,                                        宣傳循環時間(1000 = 1秒)
+
   "enable_trade_content_cycle": true,                                        是否啟用宣傳訊息循環放送(true:啟用 false:不啟用)
+
   "content_skip_count": 1,                                                   第1則訊息隔幾次放送1次，如需正常循環，請設定為1
                                                                              使用前提:[開啟宣傳循環放送] 
+
   "trade_content": [["",""],["",""]],                                        訊息內容(記得打上[$]) 
                                                                              如需新增宣傳訊息，請輸入[["1-1","1-2"],["2-1","2-2"]]
                                                                              還是看不懂DC有更詳細的解說
-   "clear_reply_id_delay_time": 600000                                       清除回覆訊息的ID(1000 = 1秒)
+
+  "enable_detect_broadcast": true,                                           是否開啟偵測領地宣傳(開:true 關:false)
+                                                                             [領地主人須為白名單成員][會將宣傳內容通知至轉發ID及DC]
+
+  "enable_reply_msg": true,                                                  是否能夠回覆訊息(開:true 關:false)
+                                                                             [關掉就能夠成為司令塔，對其他bot發送指令]
+
+  "clear_reply_id_delay_time": 600000,                                       清除回覆訊息的ID(1000 = 1秒)
+
+  "enable_discord_bot": true,                                                是否啟用DC機器人(開:true 關:false)
+  
+  "directly_send_msg_to_dc": false,                                          是否直接轉發訊息至DC(開:true 關:false)
+  
+  "bot_token": ""                                                            DC bot的token
 }
 如格式已經跑掉，請複製以下文字並覆蓋settings.json裡的所有內容後，重新輸入
 {
-  "forward_ID":"XXX",                          
-  "forward_DC_ID:"XXX",                          
+  "forward_ID": "Minecraft 轉發ID",
+  "forward_DC_ID": "Minecraft 轉發DC",
   "attack": true,
   "health": false,
   "mob_list": ["witch","vindicator","vex","pillager","evoker"],
-  "Interval": 250,
-  "stayItem_list": ["totem_of_undying","netherite_sword","shulker_box"],
+  "Interval": 200,
+  "check_raid_cycleTime": 30000,
+  "stayItem_list": ["totem_of_undying","netherite_sword","shulker_box","diamond_sword"],
   "discarditem_cycleTime": 10000,
+  "enable_discard_msg": true,
   "enable_exchange_shulker_box_logs": true,
-  "enable_trade_announcement": true,
-  "trade_announce_cycleTime": 605000,
+  "enable_trade_announcement": false,
+  "trade_announce_cycleTime": 5000,
   "enable_trade_content_cycle": true,
-  "content_skip_count": 1, 
-  "trade_content": [["",""],["",""]],                                        
-  "clear_reply_id_delay_time": 600000
+  "content_skip_count": 1,
+  "trade_content": [["",""],["",""]],
+  "enable_detect_broadcast": true,
+  "enable_reply_msg": true,
+  "clear_reply_id_delay_time": 600000,
+  "enable_discord_bot": true,
+  "directly_send_msg_to_dc": false,
+  "bot_token": ""
 }
 ```
+### DC機器人使用說明:
+```
+一.建立機器人:
+  1.首先進入此網站https://discord.com/developers/applications
+  2.登入後，按下右上角的[New Application]建立新的應用
+  3.輸入想要的名稱後，按下建立
+  4.左方欄位點選[bot]後，點選[新增bot]
+  5.完成
+
+二.取得機器人的token:
+  1.建立完成後，點選畫面token下方的複製即可取得
+
+三.取得DC用戶的數字ID:
+  1.請先開啟DC開發者模式(使用者設定-->應用程式設定-->進階-->開啟開發者模式)
+  2.對著自己按右鍵，點選[複製ID]，即可取得DC數字ID
+  3.完成
+
+四.邀請bot至伺服器:
+  1.建立完bot後，切換至OAuth2--->URL Generator
+  2.在SCOPES選單中，勾選bot
+  3.複製下面的網址至網頁
+  4.將bot邀請至指定伺服器
+  5.完成
+
+使用:
+1.將"enable_discord_bot"設定為true
+2.將取得的token填入"bot_token"
+3.將要轉發的DC_ID填入
+4.記得要將bot邀請至1個伺服器中
+5.開啟[McHateBot]
+6.完成
+```
+
 ### 免責聲明:
 ```
 此bot不能使用在任何商業用途上，否則未來將不再繼續更新。
