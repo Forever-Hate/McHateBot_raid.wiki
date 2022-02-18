@@ -59,7 +59,7 @@
 {
   "forward_ID":"XXX",                                                        訊息轉發的ID
 
-  "forward_DC_ID:"XXX",                                                      當轉發ID不在線上時會發的DC_ID(請輸入DC數字ID)
+  "forward_DC_ID:"XXX",                                                      當轉發ID不在線上時會發的DC_ID(請輸入DC數字ID)[不是#後面的數字]
 
   "attack": true,                                                            是否開始打怪，原則上無需調整(true:啟用 false:不啟用)
 
