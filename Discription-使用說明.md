@@ -151,7 +151,6 @@
 三.取得DC用戶的數字ID:
   1.請先開啟DC開發者模式(使用者設定-->應用程式設定-->進階-->開啟開發者模式)
   2.對著自己按右鍵，點選[複製ID]，即可取得DC數字ID
-  3.完成
 
 四.邀請bot至伺服器:
   1.建立完bot後，切換至OAuth2--->URL Generator
@@ -160,13 +159,12 @@
   4.將bot邀請至指定伺服器
   5.完成
 
-使用:
-1.將"enable_discord_bot"設定為true
-2.將取得的token填入"bot_token"
-3.將要轉發的DC_ID填入
-4.記得要將bot邀請至1個伺服器中
-5.開啟[McHateBot]
-6.完成
+五.使用:
+  1.將"enable_discord_bot"設定為true
+  2.將取得的token填入"bot_token"
+  3.將要轉發的DC_ID填入
+  4.記得要將bot邀請至1個伺服器中
+  5.開啟[McHateBot]
 ```
 
 ### 免責聲明:
