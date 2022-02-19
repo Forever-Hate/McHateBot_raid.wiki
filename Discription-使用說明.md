@@ -79,6 +79,8 @@
 
   "discarditem_cycleTime": 10000,                                            間隔多久時間丟垃圾(1000 = 1秒)
 
+  "enable_discard_msg": true,                                                是否顯示丟垃圾訊息(true:啟用 false:不啟用)
+
   "enable_exchange_shulker_box_logs": true,                                  是否紀錄界伏盒兌換紀錄(true:啟用 false:不啟用)
 
   "enable_trade_announcement": true,                                         是否啟用交易頻道宣傳(true:啟用 false:不啟用)
