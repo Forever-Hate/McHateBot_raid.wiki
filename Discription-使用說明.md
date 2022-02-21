@@ -58,21 +58,21 @@
 ```
 {
   "forward_ID":"XXX",                                                        訊息轉發的ID
+                                                                             [如需使用回覆訊息，一定要設定]
 
   "forward_DC_ID:"XXX",                                                      當轉發ID不在線上時會發的DC_ID(請輸入DC數字ID)[不是#後面的數字]
-                                                                             還是不知道的，下面有說明(強烈建議要設定)
+                                                                             [如需使用DC bot，一定要設定]
 
-  "attack": true,                                                            是否開始打怪，原則上無需調整(true:啟用 false:不啟用)
+  "attack": true,                                                            是否開始打怪(true:啟用 false:不啟用)
 
-  "health": false,                                                           是否在後台顯示怪物當前血量訊息，原則上最好不要調整(true:啟用 false:不啟用)
+  "health": false,                                                           是否在後台顯示怪物當前血量訊息(true:啟用 false:不啟用)
 
   "mob_list": ["witch","vindicator","vex","pillager","evoker"],              預設為突襲怪物，如果要刷其他種類的塔，可自行增減
                                                                              新增格式為:"怪物小寫名稱" ex "zombie"，如有複數個記得增加逗號(,)隔開
                                                       
-  "Interval": 250,                                                           打怪循環時間(1000 = 1秒)，可以再自行測試調整
-                                                                             自己測過再調低會一直被踢
+  "Interval": 250,                                                           打怪循環時間(1000 = 1秒)
 
-  "check_raid_cycleTime": 30000,                                             間隔多久時間偵測突襲是否中斷(1000 = 1秒)，可以再自行測試調整
+  "check_raid_cycleTime": 30000,                                             間隔多久時間偵測突襲是否中斷(1000 = 1秒)
 
   "stayItem_list": ["totem_of_undying","netherite_sword","shulker_box"],     bot身上留存的物品，如想新增"牛排"，格式如下:
                                                                              ["XXX","XXX","XXX","cooked_beef"]
@@ -88,9 +88,10 @@
   "trade_announce_cycleTime": 605000,                                        宣傳循環時間(1000 = 1秒)
 
   "enable_trade_content_cycle": true,                                        是否啟用宣傳訊息循環放送(true:啟用 false:不啟用)
+                                                                             使用前提:[開啟"enable_trade_announcement"] 
 
   "content_skip_count": 1,                                                   第1則訊息隔幾次放送1次，如需正常循環，請設定為1
-                                                                             使用前提:[開啟宣傳循環放送] 
+                                                                             使用前提:[開啟"enable_trade_content_cycle"] 
 
   "trade_content": [["",""],["",""]],                                        訊息內容(記得打上[$]) 
                                                                              如需新增宣傳訊息，請輸入[["1-1","1-2"],["2-1","2-2"]]
@@ -107,6 +108,7 @@
   "enable_discord_bot": true,                                                是否啟用DC機器人(開:true 關:false)
   
   "directly_send_msg_to_dc": false,                                          是否直接轉發訊息至DC(開:true 關:false)
+                                                                             使用前提:[開啟"enable_reply_msg"跟"enable_disord_bot"]
   
   "bot_token": ""                                                            DC bot的token
 }
