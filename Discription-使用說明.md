@@ -21,37 +21,40 @@
 
 /tpa <BotID>                 將您傳送至bot旁邊
 /tpahere <BotID>             將bot傳送至您的所在位置
+/m <BotID> about             關於作者
 /m <BotID> cmd <文字或指令>   透過bot發送訊息或指令
+/m <BotID> exit              關閉bot
 /m <BotID> exp               查詢當前bot持有經驗
-/m <BotID> exchange <數量>   將bot經驗換成對應數量界伏盒數量並丟出
-                             重要!!!如需使用請事先留存在bot身上1組及1個的界伏盒
-                             目前有可能因為[伺服器延遲]而被吃掉，盡量以組為單位並少量多次兌換，避免被吃
+/m <BotID> exchange <座標>   將bot經驗換成對應物品並丟出
+                             座標:直排[A~F] 橫排[1-9] ex: [A1 ---> 海綿]
+/m <BotID> help              獲取指令幫助
+/m <BotID> stop              停止兌換物品
+/m <BotID> sword             讓bot裝備劍(拿到手上)
 /m <BotID> switch            切換宣傳文字
 /m <BotID> throw             丟棄身上垃圾
-/m <BotID> about             關於作者
-/m <BotID> help              獲取指令幫助
 /m <BotID> version           獲取當前版本號
-/m <BotID> exit              關閉bot
 ```
 ### config.json:
 ```
 注意:"雙引號"及"[]"和","缺一不可
 {
   "ip": "jp.mcfallout.net",                 伺服器IP:
-  "port": "25565",                          port:
-  "username": "Minecraft帳號",               Minecraft帳號:請覆蓋(Minecraft帳號)字樣，並填入您的電子郵件
-  "password": "Minecraft密碼",               Minecraft密碼:請覆蓋(Minecraft密碼)字樣，並填入您的密碼
+  "port": "25565",                           port:
+  "username": "留白",                        Minecraft帳號:如為mojang帳號，請填入帳號
+  "password": "留白",                        Minecraft密碼:如為mojang帳號，請填入密碼
   "auth": "microsoft",                      驗證方式:還沒轉移帳號就填"mojang"
+  "language": "zh-tw",                      語言:
   "whitelist": ["指令白名單ID"]              指令白名單: 如需開給多人權限，請輸入["ID1","ID2","ID3"....]
 }
 如格式已經跑掉，請複製以下文字並覆蓋config.json裡的所有內容後，重新輸入
 {
   "ip": "jp.mcfallout.net",                 
   "port": "25565",                          
-  "username": "Minecraft帳號",               
-  "password": "Minecraft密碼",               
-  "auth": "microsoft",                      
-  "whitelist": ["指令白名單ID"]             
+  "username": "留白",
+  "password": "留白",
+  "auth": "microsoft",
+  "language": "zh-tw",
+  "whitelist": ["白名單ID"]
 }
 ```
 ### settings.json:
@@ -75,7 +78,7 @@
 
   "check_raid_cycleTime": 30000,                                             間隔多久時間偵測突襲是否中斷(1000 = 1秒)
 
-  "stayItem_list": ["totem_of_undying","netherite_sword","shulker_box"],     bot身上留存的物品，如想新增"牛排"，格式如下:
+  "stayItem_list": ["totem_of_undying","netherite_sword","diamond_sword"],   bot身上留存的物品，如想新增"牛排"，格式如下:
                                                                              ["XXX","XXX","XXX","cooked_beef"]
 
   "discarditem_cycleTime": 10000,                                            間隔多久時間丟垃圾(1000 = 1秒)
