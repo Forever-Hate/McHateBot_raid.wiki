@@ -62,8 +62,7 @@
   "forward_ID":"XXX",                                                        訊息轉發對象的Minecraft ID
                                                                              [如需使用回覆訊息，一定要設定]
 
-  "forward_DC_ID:"XXX",                                                      當轉發ID不在線上時會發的DC_ID
-                                                                             (請輸入DC數字ID)[不是#後面的數字] 不知道的下面有說明
+  "forward_DC_ID:"XXX",                                                      當轉發ID不在線上時會發的DC數字ID [不是#後面的數字] 不知道的下面有說明
                                                                              [如需使用DC bot，一定要設定]
 
   "attack": true,                                                            是否開始打怪(true:啟用 false:不啟用)
@@ -90,7 +89,7 @@
 
   "item_exchange_interval": 800,                                             有物品的兌換間隔(1000 = 1秒)
 
-  "enable_trade_announcement": true,                                         是否啟用交易頻道宣傳(true:啟用 false:不啟用)
+  "enable_trade_announcement": false,                                        是否啟用交易頻道宣傳(true:啟用 false:不啟用)
 
   "trade_announce_cycleTime": 605000,                                        宣傳循環時間(1000 = 1秒)
 
@@ -122,7 +121,7 @@
   
   "auto_reply_content": "",                                                  自動回覆的訊息
   
-  "enable_discord_bot": true,                                                是否啟用DC機器人(開:true 關:false)
+  "enable_discord_bot": false,                                               是否啟用DC機器人(開:true 關:false)
   
   "dc_cmd_prefix": "!",                                                      DC指令前綴詞(僅支援[cmd 指令])(可透過指令私訊bot自己來控制bot)
   
@@ -151,7 +150,7 @@
   "no_item_exchange_interval": 500,
   "item_exchange_interval": 800,
   "enable_trade_announcement": false,
-  "trade_announce_cycleTime": 5000,
+  "trade_announce_cycleTime": 605000,
   "enable_trade_content_cycle": true,
   "content_skip_count": 1,
   "trade_content": [[""
@@ -165,9 +164,9 @@
   "auto_reply_week": "1-7",
   "auto_reply_time": "00:00-08:00",
   "auto_reply_content": "",
-  "enable_discord_bot": true,
+  "enable_discord_bot": false,
   "dc_cmd_prefix": "!",
-  "enable_send_msg_to_channel": true,
+  "enable_send_msg_to_channel": false,
   "directly_send_msg_to_dc": true,
   "channel_ID": "",
   "bot_token": ""
