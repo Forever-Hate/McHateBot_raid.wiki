@@ -31,7 +31,6 @@
 /m <BotID> stop              停止兌換物品
 /m <BotID> sword             讓bot裝備劍(拿到手上)
 /m <BotID> switch            切換宣傳文字
-/m <BotID> throw             丟棄身上垃圾
 /m <BotID> version           獲取當前版本號
 ```
 ### config.json:
@@ -78,14 +77,18 @@
 
   "check_raid_cycleTime": 30000,                                             間隔多久時間偵測突襲是否中斷(1000 = 1秒)
 
-  "stayItem_list": ["totem_of_undying","netherite_sword","diamond_sword"],   bot身上留存的物品，如想新增"牛排"，格式如下:
+  "stayItem_list": ["totem_of_undying","netherite_sword","diamond_sword"],   bot身上留存的物品，如想新增[牛排]，格式如下:
                                                                              ["XXX","XXX","XXX","cooked_beef"]
 
   "discarditem_cycleTime": 10000,                                            間隔多久時間丟垃圾(1000 = 1秒)
 
-  "enable_discard_msg": true,                                                是否顯示丟垃圾訊息(true:啟用 false:不啟用)
+  "enable_discard_msg": false,                                               是否顯示丟垃圾訊息(true:啟用 false:不啟用)
 
-  "enable_exchange_shulker_box_logs": true,                                  是否紀錄界伏盒兌換紀錄(true:啟用 false:不啟用)
+  "enable_exchange_logs": false,                                             是否紀錄物品兌換紀錄(true:啟用 false:不啟用)
+
+  "no_item_exchange_interval": 500,                                          無物品的兌換間隔(1000 = 1秒)
+
+  "item_exchange_interval": 800,                                             有物品的兌換間隔(1000 = 1秒)
 
   "enable_trade_announcement": true,                                         是否啟用交易頻道宣傳(true:啟用 false:不啟用)
 
@@ -108,37 +111,65 @@
                                                                              [關掉就能夠成為司令塔，對其他bot發送指令]
 
   "clear_reply_id_delay_time": 600000,                                       清除回覆訊息的ID(1000 = 1秒)
-
+  
+  "enable_auto_reply": true,                                                 是否啟用自動回覆(開:true 關:false)
+                                                                             使用前提:[開啟"enable_reply_msg"]              
+  
+  "auto_reply_week": "1-7",                                                  自動回覆週次
+  
+  "auto_reply_time": "00:00-08:00",                                          自動回覆時間(可跨日)(數字須補0)
+                                                                             ex 23:00-08:00
+  
+  "auto_reply_content": "",                                                  自動回覆的訊息
+  
   "enable_discord_bot": true,                                                是否啟用DC機器人(開:true 關:false)
   
-  "directly_send_msg_to_dc": false,                                          是否直接轉發訊息至DC(開:true 關:false)
+  "dc_cmd_prefix": "!",                                                      DC指令前綴詞(僅支援[cmd 指令])(可透過指令私訊bot自己來控制bot)
+  
+  "enable_send_msg_to_channel": false,                                       是否轉發訊息至DC頻道(開:true 關:false) (true:頻道 false:私訊)
+  
+  "directly_send_msg_to_dc": false,                                          是否直接轉發訊息至DC(不偵測轉發ID是否在線)(開:true 關:false)
                                                                              使用前提:[開啟"enable_reply_msg"跟"enable_disord_bot"]
   
-  "bot_token": ""                                                            DC bot的token
+  "channel_ID": "",                                                          頻道ID(如需傳送至DC頻道，一定要設定)
+
+  "bot_token": ""                                                            DC bot的token(如需使用DC bot，一定要設定)
 }
 如格式已經跑掉，請複製以下文字並覆蓋settings.json裡的所有內容後，重新輸入
 {
-  "forward_ID": "Minecraft 轉發ID",
-  "forward_DC_ID": "Minecraft 轉發DC",
+  "forward_ID": "Minecraft ID",
+  "forward_DC_ID": "DC 數字ID",
   "attack": true,
   "health": false,
   "mob_list": ["witch","vindicator","vex","pillager","evoker"],
   "Interval": 200,
   "check_raid_cycleTime": 30000,
-  "stayItem_list": ["totem_of_undying","netherite_sword","shulker_box","diamond_sword"],
+  "stayItem_list": ["totem_of_undying","netherite_sword","diamond_sword"],
   "discarditem_cycleTime": 10000,
-  "enable_discard_msg": true,
-  "enable_exchange_shulker_box_logs": true,
+  "enable_discard_msg": false,
+  "enable_exchange_logs": false,
+  "no_item_exchange_interval": 500,
+  "item_exchange_interval": 800,
   "enable_trade_announcement": false,
   "trade_announce_cycleTime": 5000,
   "enable_trade_content_cycle": true,
   "content_skip_count": 1,
-  "trade_content": [["",""],["",""]],
-  "enable_detect_broadcast": true,
-  "enable_reply_msg": true,
+  "trade_content": [[""
+                    ,""],
+		    ["",
+		     ""]],
+  "enable_detect_broadcast": false,
+  "enable_reply_msg": false,
   "clear_reply_id_delay_time": 600000,
+  "enable_auto_reply": true,
+  "auto_reply_week": "1-7",
+  "auto_reply_time": "00:00-08:00",
+  "auto_reply_content": "",
   "enable_discord_bot": true,
-  "directly_send_msg_to_dc": false,
+  "dc_cmd_prefix": "!",
+  "enable_send_msg_to_channel": true,
+  "directly_send_msg_to_dc": true,
+  "channel_ID": "",
   "bot_token": ""
 }
 ```
@@ -158,14 +189,18 @@
   1.請先開啟DC開發者模式(使用者設定-->應用程式設定-->進階-->開啟開發者模式)
   2.對著自己按右鍵，點選[複製ID]，即可取得DC數字ID
 
-四.邀請bot至伺服器:
+四.取得頻道的數字ID:
+  1.請先開啟DC開發者模式(使用者設定-->應用程式設定-->進階-->開啟開發者模式)
+  2.對著文字頻道按右鍵，點選[複製ID]，即可取得頻道數字ID
+
+五.邀請bot至伺服器:
   1.建立完bot後，切換至OAuth2--->URL Generator
   2.在SCOPES選單中，勾選bot
   3.複製下面的網址至網頁
   4.將bot邀請至指定伺服器
   5.完成
 
-五.使用:
+六.使用:
   1.將"enable_discord_bot"設定為true
   2.將取得的token填入"bot_token"
   3.將要轉發的DC_ID填入
@@ -180,7 +215,7 @@
 有任何bug或建議，歡迎使用github issue
 或私訊DC:I-love-minecraft#2437
 
-此bot為開源bot:https://github.com/Forever-Hate/McHateBot_2
+此bot為開源bot:https://github.com/Forever-Hate/McHateBot_raid
 歡迎提供意見
 ```
-[回首頁](https://github.com/Forever-Hate/McHateBot_2/wiki)
+[回首頁](https://github.com/Forever-Hate/McHateBot_raid/wiki)
