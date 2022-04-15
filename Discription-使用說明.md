@@ -27,6 +27,7 @@
 /m <BotID> exp               查詢當前bot持有經驗
 /m <BotID> exchange <座標>   將bot經驗換成對應物品並丟出
                              座標:直排[A~F] 橫排[1-9] ex: [A1 ---> 海綿]
+/m <BotID> item <座標>       查詢兌換次數
 /m <BotID> help              獲取指令幫助
 /m <BotID> stop              停止兌換物品
 /m <BotID> sword             讓bot裝備劍(拿到手上)
