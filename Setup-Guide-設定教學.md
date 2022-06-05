@@ -70,21 +70,25 @@
 
   "attack": true,                                                            是否開始打怪(true:啟用 false:不啟用)
 
-  "health": false,                                                           是否在後台顯示怪物當前血量訊息(true:啟用 false:不啟用)
+  "Interval_ticks": 10,                                                      打怪循環時間(遊戲1 tick 約等於 0.05s)
 
   "mob_list": ["witch","vindicator","vex","pillager","evoker"],              預設為突襲怪物，如果要刷其他種類的塔，可自行增減
                                                                              新增格式為:"怪物小寫名稱" ex "zombie"，如有複數個記得增加逗號(,)隔開
-                                                      
-  "Interval": 250,                                                           打怪循環時間(1000 = 1秒)
 
-  "check_raid_cycleTime": 30000,                                             間隔多久時間偵測突襲是否中斷(1000 = 1秒)
+  "enable_detect_interrupt": true,                                           是否偵測打怪中斷(true:啟用 false:不啟用)
 
-  "stayItem_list": ["totem_of_undying","netherite_sword","diamond_sword"],   bot身上留存的物品，如想新增[牛排]，格式如下:
-                                                                             ["XXX","XXX","XXX","cooked_beef"]
+  "check_raid_cycleTime": 30000,                                             間隔多久時間偵測突襲是否中斷(1000 = 1秒)                                          
+
+  "health": false,                                                           是否在後台顯示怪物當前血量訊息(true:啟用 false:不啟用)
+
+  "enable_discard": true,                                                    是否啟用丟垃圾(true:啟用 false:不啟用)
+  
+  "enable_discard_msg": false,                                               是否顯示丟垃圾訊息(true:啟用 false:不啟用)
 
   "discarditem_cycleTime": 10000,                                            間隔多久時間丟垃圾(1000 = 1秒)
 
-  "enable_discard_msg": false,                                               是否顯示丟垃圾訊息(true:啟用 false:不啟用)
+  "stayItem_list": ["totem_of_undying","netherite_sword","diamond_sword"],   bot身上留存的物品，如想新增[牛排]，格式如下:
+                                                                             ["XXX","XXX","XXX","cooked_beef"]
 
   "enable_exchange_logs": false,                                             是否紀錄物品兌換紀錄(true:啟用 false:不啟用)
 
@@ -142,18 +146,20 @@
   "forward_ID": "Minecraft ID",
   "forward_DC_ID": "DC 數字ID",
   "attack": true,
-  "health": false,
+  "Interval_ticks": 10,
   "mob_list": ["witch","vindicator","vex","pillager","evoker"],
-  "Interval": 200,
+  "enable_detect_interrupt":true,
   "check_raid_cycleTime": 30000,
-  "stayItem_list": ["totem_of_undying","netherite_sword","diamond_sword"],
-  "discarditem_cycleTime": 10000,
+  "health": false,
+  "enable_discard": true,
   "enable_discard_msg": false,
+  "discarditem_cycleTime": 10000,
+  "stayItem_list": ["totem_of_undying","netherite_sword","diamond_sword"],
   "enable_exchange_logs": false,
   "no_item_exchange_interval": 500,
   "item_exchange_interval": 800,
   "enable_trade_announcement": false,
-  "trade_announce_cycleTime": 605000,
+  "trade_announce_cycleTime": 5000,
   "enable_trade_content_cycle": true,
   "content_skip_count": 1,
   "trade_content": [[""
@@ -163,14 +169,14 @@
   "enable_detect_broadcast": false,
   "enable_reply_msg": false,
   "clear_reply_id_delay_time": 600000,
-  "enable_auto_reply": true,
+  "enable_auto_reply": false,
   "auto_reply_week": "1-7",
   "auto_reply_time": "00:00-08:00",
   "auto_reply_content": "",
   "enable_discord_bot": false,
   "dc_cmd_prefix": "!",
   "enable_send_msg_to_channel": false,
-  "directly_send_msg_to_dc": true,
+  "directly_send_msg_to_dc": false,
   "channel_ID": "",
   "bot_token": ""
 }
