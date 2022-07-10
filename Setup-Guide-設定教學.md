@@ -23,15 +23,17 @@
 /tpahere <BotID>             將bot傳送至您的所在位置
 /m <BotID> about             關於作者
 /m <BotID> cmd <文字或指令>   透過bot發送訊息或指令
+/m <BotID> equip             裝備裝備(全身護甲(鞘翅也可)+劍)
 /m <BotID> exit              關閉bot
 /m <BotID> exp               查詢當前bot持有經驗
 /m <BotID> exchange <座標>   將bot經驗換成對應物品並丟出
                              座標:直排[A~F] 橫排[1-9] ex: [A1 ---> 海綿]
-/m <BotID> item <座標>       查詢兌換次數
 /m <BotID> help              獲取指令幫助
+/m <BotID> item <座標>       查詢兌換次數
 /m <BotID> stop              停止兌換物品
-/m <BotID> sword             讓bot裝備劍(拿到手上)
 /m <BotID> switch            切換宣傳文字
+/m <BotID> throw             丟掉所有物品(不包含身上護甲)
+/m <BotID> unequip           脫下裝備(全身護甲+劍)
 /m <BotID> version           獲取當前版本號
 ```
 ### config.json:
@@ -40,8 +42,8 @@
 {
   "ip": "jp.mcfallout.net",                 伺服器IP:
   "port": "25565",                           port:
-  "username": "留白",                        Minecraft帳號:如為mojang帳號，請填入帳號，不然填入任意英數字即可
-  "password": "留白",                        Minecraft密碼:如為mojang帳號，請填入密碼，不然填入任意英數字即可
+  "username": "任意英數字",                  Minecraft帳號:如為mojang帳號，請填入帳號，不然填入任意英數字即可
+  "password": "任意英數字",                  Minecraft密碼:如為mojang帳號，請填入密碼，不然填入任意英數字即可
   "auth": "microsoft",                      驗證方式:還沒轉移帳號就填"mojang"
   "language": "zh-tw",                      語言:
   "whitelist": ["指令白名單ID"]              指令白名單: 誰能夠操控此bot
@@ -49,13 +51,15 @@
 }
 如格式已經跑掉，請複製以下文字並覆蓋config.json裡的所有內容後，重新輸入
 {
-  "ip": "jp.mcfallout.net",                 
-  "port": "25565",                          
-  "username": "留白",
-  "password": "留白",
+  "ip": "jp.mcfallout.net",
+  "port": "25565",
+  "username": "任意英數字",
+  "password": "任意英數字",
   "auth": "microsoft",
   "language": "zh-tw",
-  "whitelist": ["白名單ID"]
+  "whitelist": [
+    "白名單ID"
+  ]
 }
 ```
 ### settings.json:
@@ -71,6 +75,8 @@
   "attack": true,                                                            是否開始打怪(true:啟用 false:不啟用)
 
   "Interval_ticks": 10,                                                      打怪循環時間(遊戲1 tick 約等於 0.05s)
+
+  "attack_radius": 6,                                                        攻擊範圍(最大為6)會去攻擊設定距離以內的怪物       
 
   "mob_list": ["witch","vindicator","vex","pillager","evoker"],              預設為突襲怪物，如果要刷其他種類的塔，可自行增減
                                                                              新增格式為:"怪物小寫名稱" ex "zombie"，如有複數個記得增加逗號(,)隔開
@@ -110,6 +116,10 @@
                                                                              如需新增宣傳訊息，請輸入[["1-1","1-2"],["2-1","2-2"]]
                                                                              還是看不懂DC #訊息發送說明 有更詳細的解說
 
+  "enable_reconnect_tp": false,                                              是否開啟斷線後重連(開:true 關:false)
+
+  "reconnect_tp_point": "",                                                  重連的傳送點名稱
+
   "enable_detect_broadcast": true,                                           是否開啟偵測領地宣傳(開:true 關:false)
                                                                              [領地主人須為白名單成員][會將宣傳內容通知至轉發ID及DC]
 
@@ -147,14 +157,25 @@
   "forward_DC_ID": "DC 數字ID",
   "attack": true,
   "Interval_ticks": 10,
-  "mob_list": ["witch","vindicator","vex","pillager","evoker"],
-  "enable_detect_interrupt":true,
+  "attack_radius": 6,
+  "mob_list": [
+    "witch",
+    "vindicator",
+    "vex",
+    "pillager",
+    "evoker"
+  ],
+  "enable_detect_interrupt": true,
   "check_raid_cycleTime": 30000,
   "health": false,
   "enable_discard": true,
   "enable_discard_msg": false,
   "discarditem_cycleTime": 10000,
-  "stayItem_list": ["totem_of_undying","netherite_sword","diamond_sword"],
+  "stayItem_list": [
+    "totem_of_undying",
+    "netherite_sword",
+    "diamond_sword"
+  ],
   "enable_exchange_logs": false,
   "no_item_exchange_interval": 500,
   "item_exchange_interval": 800,
@@ -162,10 +183,18 @@
   "trade_announce_cycleTime": 5000,
   "enable_trade_content_cycle": true,
   "content_skip_count": 1,
-  "trade_content": [[""
-                    ,""],
-		    ["",
-		     ""]],
+  "trade_content": [
+    [
+      "",
+      ""
+    ],
+    [
+      "",
+      ""
+    ]
+  ],
+  "enable_reconnect_tp": false,
+  "reconnect_tp_point": "",
   "enable_detect_broadcast": false,
   "enable_reply_msg": false,
   "clear_reply_id_delay_time": 600000,
