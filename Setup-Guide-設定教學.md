@@ -113,8 +113,8 @@
                                                                              使用前提:[開啟"enable_trade_content_cycle"] 
 
   "trade_content": [["",""],["",""]],                                        訊息內容(記得打上[$]) 
-                                                                             如需新增宣傳訊息，請輸入[["1-1","1-2"],["2-1","2-2"]]
-                                                                             還是看不懂DC #訊息發送說明 有更詳細的解說
+                                                                             如需新增宣傳訊息，請輸入:
+                                                                             [["$/warp XXXXX 專業的花店","$/warp XXXXX 賣盒裝染料"],["$/warp XXXXX 收綠                  寶","$/warp XXXXX 賣村"]......]
 
   "enable_reconnect_tp": false,                                              是否開啟斷線後重連(開:true 關:false)
 
