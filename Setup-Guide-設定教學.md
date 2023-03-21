@@ -114,7 +114,7 @@
 
   "trade_content": [["",""],["",""]],                                        訊息內容(記得打上[$]) 
                                                                              如需新增宣傳訊息，請輸入:
-                                                                             [["$/warp XXXXX 專業的花店","$/warp XXXXX 賣盒裝染料"],["$/warp XXXXX 收綠                  寶","$/warp XXXXX 賣村"]......]
+                                                                             [["$/warp XXXXX 專業的花店","$/warp XXXXX 賣盒裝染料"],["$/warp XXXXX 收綠寶","$/warp XXXXX 賣村"]......]
 
   "enable_reconnect_tp": false,                                              是否開啟斷線後重連(開:true 關:false)
 
