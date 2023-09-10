@@ -89,9 +89,10 @@
   "enable_track":false                                                       是否偵測效率(true:啟用 false:不啟用)
   "enable_track_log":false,                                                  是否記錄效率(true:啟用 false:不啟用)
   "track_record":3600,                                                       記錄效率的最小時間(以秒為單位)
-  "track_list":[                                                             要記錄的物品ID
+  "track_list":[                                                             要記錄的物品ID(要新增物品請用","分隔)
     765                                                                      請透過 https://prismarinejs.github.io/minecraft-data/?v=1.20.1 來查詢物品ID
-  ]
+  ]                                                                          ex 我要新增紅石(ID:635)
+                                                                                "track_list":[765,635]
   --------------------------------------------------------------------------------------------------------------------------------
   "enable_discard": true,                                                    是否啟用丟垃圾(true:啟用 false:不啟用)
   "enable_discard_msg": false,                                               是否顯示丟垃圾訊息(true:啟用 false:不啟用)
