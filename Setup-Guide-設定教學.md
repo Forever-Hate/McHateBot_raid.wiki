@@ -43,7 +43,7 @@
 注意:"雙引號"及"[]"和","缺一不可
 {
   "ip": "jp.mcfallout.net",                 伺服器IP:
-  "port": -1,                               port:
+  "port": -1,                               port:預設為-1，表示未定義port，如需要帶入port可自行填入
   "username": "",                           Minecraft帳號:請填入任意英數字(如"auth":"offline"，則該欄為使用者名稱)
   "password": "",                           Minecraft密碼:請保持預設
   "version":"1.20.1",                       版本:請跟隨伺服器版本進行更改
