@@ -97,9 +97,11 @@
   "enable_discard": true,                                                    是否啟用丟垃圾(true:啟用 false:不啟用)
   "enable_discard_msg": false,                                               是否顯示丟垃圾訊息(true:啟用 false:不啟用)
   "discarditem_cycleTime": 10,                                               間隔多久時間丟垃圾(以秒為單位)
-  "stayItem_list": ["emerald","netherite_sword","diamond_sword"],            bot身上留存的物品，預設會保留一組圖騰
+  "stayItem_list": ["emerald","netherite_sword","diamond_sword"],            bot身上留存的物品
                                                                              如想新增[牛排]，格式如下:
                                                                              ["XXX","XXX","XXX","cooked_beef"]
+                                                                             預設會保留一組圖騰，會自動堆疊圖騰(會打腳下的方塊1秒)
+                                                                             若塔型不適合，請事先丟一組圖騰給bot
   --------------------------------------------------------------------------------------------------------------------------------
   "enable_exchange_logs": false,                                             是否紀錄物品兌換紀錄(true:啟用 false:不啟用)
   "no_item_exchange_interval": 0.5,                                          無物品的兌換間隔(以秒為單位)
