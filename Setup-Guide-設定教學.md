@@ -17,17 +17,19 @@
 ### 指令說明:
 ```
 指令列表: 以下[BotID]請輸入作為bot的MinecraftID
-         以下指令皆須在指令白名單內才能輸入
+         以下指令皆須在指令白名單內才能輸入 []中括號為可選參數
 
 /tpa <BotID>                 將您傳送至bot旁邊
 /tpahere <BotID>             將bot傳送至您的所在位置
 /m <BotID> about             關於作者
 /m <BotID> cmd <文字或指令>   透過bot發送訊息或指令
+/m <BotID> currentlog [編號] 顯示當前時間段的統計表(於console)
 /m <BotID> equip             裝備裝備(全身護甲(鞘翅也可)+劍)
 /m <BotID> exit              關閉bot
 /m <BotID> exp               查詢當前bot持有經驗
 /m <BotID> exchange <座標>   將bot經驗換成對應物品並丟出
                              座標:直排[A~F] 橫排[1-9] ex: [A1 ---> 海綿]
+/m <BotID> fulllog           顯示所有時間的統計表(於console)
 /m <BotID> help              獲取指令幫助
 /m <BotID> item <座標>       查詢兌換次數
 /m <BotID> stop              停止兌換物品
@@ -41,121 +43,107 @@
 注意:"雙引號"及"[]"和","缺一不可
 {
   "ip": "jp.mcfallout.net",                 伺服器IP:
-  "port": "25565",                           port:
-  "username": "任意英數字",                  Minecraft帳號:如為mojang帳號，請填入帳號，不然填入任意英數字即可
-  "password": "任意英數字",                  Minecraft密碼:如為mojang帳號，請填入密碼，不然填入任意英數字即可
-  "auth": "microsoft",                      驗證方式:還沒轉移帳號就填"mojang"
+  "port": -1,                               port:
+  "username": "",                           Minecraft帳號:請填入任意英數字(如"auth":"offline"，則該欄為使用者名稱)
+  "password": "",                           Minecraft密碼:請保持預設
+  "version":"1.20.1",                       版本:請跟隨伺服器版本進行更改
+  "auth": "microsoft",                      驗證方式:請保持預設，如果該伺服器有關閉正版驗證，可填 offline
   "language": "zh-tw",                      語言:
-  "whitelist": ["指令白名單ID"]              指令白名單: 誰能夠操控此bot
+  "whitelist": [
+    "白名單玩家ID(非bot本身玩家ID，看哪個玩家能夠下指令)"
+  ]                             
+                                            指令白名單: 誰能夠操控此bot
                                             如需開給多人權限，請輸入["ID1","ID2","ID3"....]
 }
 如格式已經跑掉，請複製以下文字並覆蓋config.json裡的所有內容後，重新輸入
 {
   "ip": "jp.mcfallout.net",
-  "port": "25565",
-  "username": "任意英數字",
-  "password": "任意英數字",
+  "port": -1,
+  "username": "",
+  "password": "",
+  "version":"1.20.1",
   "auth": "microsoft",
   "language": "zh-tw",
   "whitelist": [
-    "白名單ID"
+    "請填入minecraft白名單玩家ID(非bot本身玩家ID，看哪個玩家能夠下指令)"
   ]
 }
 ```
 ### settings.json:
 ```
 {
-  "forward_ID":"XXX",                                                        訊息轉發對象的Minecraft ID
-                                                                             [如需使用回覆訊息，一定要設定]
-
-  "forward_DC_ID:"XXX",                                                      當轉發ID不在線上時會發的DC數字ID 
-                                                                             [不是#後面的數字,也不是XXX#1234] 不知道的下面有說明
-                                                                             [如需使用DC bot，一定要設定]
-
-  "attack": true,                                                            是否開始打怪(true:啟用 false:不啟用)
-
-  "Interval_ticks": 10,                                                      打怪循環時間(遊戲1 tick 約等於 0.05s)
-
-  "attack_radius": 6,                                                        攻擊範圍(最大為6)會去攻擊設定距離以內的怪物       
-
-  "mob_list": ["witch","vindicator","vex","pillager","evoker"],              預設為突襲怪物，如果要刷其他種類的塔，可自行增減
-                                                                             新增格式為:"怪物小寫名稱" ex "zombie"，如有複數個記得增加逗號(,)隔開
-
-  "enable_detect_interrupt": true,                                           是否偵測打怪中斷(true:啟用 false:不啟用)
-
-  "check_raid_cycleTime": 30000,                                             間隔多久時間偵測突襲是否中斷(1000 = 1秒)                                          
-
+  "enable_inventory_viewer":false,                                           是否能夠透過網頁查看bot身上物品(true:啟用 false:不啟用)
+                                                                             預設會開在本機port:3000上面 http://localhost:3000/
+  --------------------------------------------------------------------------------------------------------------------------------
+  "enable_attack": true,                                                     是否開始打怪(true:啟用 false:不啟用)
   "health": false,                                                           是否在後台顯示怪物當前血量訊息(true:啟用 false:不啟用)
-
+  "Interval_ticks": 10,                                                      打怪間隔tick數(遊戲1 tick 約等於 0.05s)
+  "attack_radius": 6,                                                        攻擊範圍(最大為6)會去攻擊設定距離以內的怪物
+  "mob_list": ["witch","vindicator","vex","pillager","evoker"],              預設為突襲怪物，如果要刷其他種類的塔，可自行增減
+                                                                             新增格式為:["怪物小寫名稱"] ex "zombie"，如有複數個記得增加逗號(,)隔開
+  --------------------------------------------------------------------------------------------------------------------------------
+  "enable_detect_interrupt": true,                                           是否偵測打怪中斷(true:啟用 false:不啟用)
+                                                                             會以有沒有偵測到mob_list裡的怪物與是否有吸到經驗值來綜合判斷
+  "check_raid_cycleTime": 60,                                                間隔多久時間偵測突襲是否中斷(秒為單位)
+  --------------------------------------------------------------------------------------------------------------------------------
+  "enable_track":false                                                       是否偵測效率(true:啟用 false:不啟用)
+  "enable_track_log":false,                                                  是否記錄效率(true:啟用 false:不啟用)
+  "track_record":3600,                                                       記錄效率的最小時間(以秒為單位)
+  "track_list":[                                                             要記錄的物品ID
+    765                                                                      請透過 https://prismarinejs.github.io/minecraft-data/?v=1.20.1 來查詢物品ID
+  ]
+  --------------------------------------------------------------------------------------------------------------------------------
   "enable_discard": true,                                                    是否啟用丟垃圾(true:啟用 false:不啟用)
-  
   "enable_discard_msg": false,                                               是否顯示丟垃圾訊息(true:啟用 false:不啟用)
-
-  "discarditem_cycleTime": 10000,                                            間隔多久時間丟垃圾(1000 = 1秒)
-
-  "stayItem_list": ["totem_of_undying","netherite_sword","diamond_sword"],   bot身上留存的物品，如想新增[牛排]，格式如下:
+  "discarditem_cycleTime": 10,                                               間隔多久時間丟垃圾(以秒為單位)
+  "stayItem_list": ["emerald","netherite_sword","diamond_sword"],            bot身上留存的物品，預設會保留一組圖騰
+                                                                             如想新增[牛排]，格式如下:
                                                                              ["XXX","XXX","XXX","cooked_beef"]
-
+  --------------------------------------------------------------------------------------------------------------------------------
   "enable_exchange_logs": false,                                             是否紀錄物品兌換紀錄(true:啟用 false:不啟用)
-
-  "no_item_exchange_interval": 500,                                          無物品的兌換間隔(1000 = 1秒)
-
-  "item_exchange_interval": 800,                                             有物品的兌換間隔(1000 = 1秒)
-
+  "no_item_exchange_interval": 0.5,                                          無物品的兌換間隔(以秒為單位)
+  "item_exchange_interval": 0.8,                                             有物品的兌換間隔(以秒為單位)
+  --------------------------------------------------------------------------------------------------------------------------------                                             
   "enable_trade_announcement": false,                                        是否啟用交易頻道宣傳(true:啟用 false:不啟用)
-
-  "trade_announce_cycleTime": 605000,                                        宣傳循環時間(1000 = 1秒)
-
+  "trade_announce_cycleTime": 605,                                           宣傳間隔時間(以秒為單位)
   "enable_trade_content_cycle": true,                                        是否啟用宣傳訊息循環放送(true:啟用 false:不啟用)
-                                                                             使用前提:[開啟"enable_trade_announcement"] 
-
+                                                                             使用前提:["enable_trade_announcement":true] 
   "content_skip_count": 1,                                                   第1則訊息隔幾次放送1次，如需正常循環，請設定為1
-                                                                             使用前提:[開啟"enable_trade_content_cycle"] 
-
-  "trade_content": [["",""],["",""]],                                        訊息內容(記得打上[$]) 
+                                                                             使用前提:["enable_trade_content_cycle":true] 
+  "trade_content": [["",""],["",""]],                                        訊息內容(記得打上前綴符號 !@$%) 
                                                                              如需新增宣傳訊息，請輸入:
                                                                              [["$/warp XXXXX 專業的花店","$/warp XXXXX 賣盒裝染料"],["$/warp XXXXX 收綠寶","$/warp XXXXX 賣村"]......]
-
-  "enable_reconnect_tp": false,                                              是否開啟斷線後重連(開:true 關:false)
-
-  "reconnect_tp_point": "",                                                  重連的傳送點名稱
-
-  "enable_detect_broadcast": true,                                           是否開啟偵測領地宣傳(開:true 關:false)
+  --------------------------------------------------------------------------------------------------------------------------------
+  "enable_detect_broadcast": false,                                          是否開啟偵測領地宣傳(開:true 關:false)
                                                                              [領地主人須為白名單成員][會將宣傳內容通知至轉發ID及DC]
-
-  "enable_reply_msg": true,                                                  是否能夠回覆訊息(開:true 關:false)
-                                                                             [關掉就能夠成為司令塔，對其他bot發送指令][關掉即無法透過DC接收訊息]
-
-  "clear_reply_id_delay_time": 600000,                                       清除回覆訊息的ID(1000 = 1秒)
-  
+  --------------------------------------------------------------------------------------------------------------------------------
+  "enable_reply_msg": false,                                                 是否能夠回覆訊息(開:true 關:false)
+                                                                             [設為false即無法接收指令]
+  "clear_reply_id_delay_time": 600,                                          清除回覆訊息的ID(以秒為單位)
+  "forward_ID":"請填入要接收轉發訊息的minecraft玩家ID",                        訊息轉發對象的Minecraft ID
+                                                                             [如"enable_reply_msg": true，則一定要設定]
   "enable_auto_reply": true,                                                 是否啟用自動回覆(開:true 關:false)
-                                                                             使用前提:[開啟"enable_reply_msg"]              
-  
+                                                                             使用前提:["enable_reply_msg":true]              
   "auto_reply_week": "1-7",                                                  自動回覆週次
-  
   "auto_reply_time": "00:00-08:00",                                          自動回覆時間(可跨日)(數字須補0)
                                                                              ex 23:00-08:00
-  
   "auto_reply_content": "",                                                  自動回覆的訊息
-  
+  --------------------------------------------------------------------------------------------------------------------------------
   "enable_discord_bot": false,                                               是否啟用DC機器人(開:true 關:false)
-  
+  "forward_DC_ID": "請填入要接收轉發訊息的DC使用者ID",                         訊息轉發對象的discord數字ID(需開啟discord開發者模式獲取)
   "dc_cmd_prefix": "!",                                                      DC指令前綴詞(僅支援[cmd 指令])(可透過指令私訊bot自己來控制bot)
-  
   "enable_send_msg_to_channel": false,                                       是否轉發訊息至DC頻道(開:true 關:false) (true:頻道 false:私訊)
-  
   "directly_send_msg_to_dc": false,                                          是否直接轉發訊息至DC(不偵測轉發ID是否在線)(開:true 關:false)
-                                                                             使用前提:[開啟"enable_reply_msg"跟"enable_disord_bot"]
-  
-  "channel_ID": "",                                                          頻道ID(如需傳送至DC頻道，一定要設定)
-
+                                                                             使用前提:["enable_reply_msg":true 跟 "enable_disord_bot":true]
+  "channel_ID": "",                                                          頻道ID(需開啟discord開發者模式獲取)(如需傳送至DC頻道，一定要設定)
   "bot_token": ""                                                            DC bot的token(如需使用DC bot，一定要設定)
 }
 如格式已經跑掉，請複製以下文字並覆蓋settings.json裡的所有內容後，重新輸入
 {
-  "forward_ID": "Minecraft ID",
-  "forward_DC_ID": "DC 數字ID",
-  "attack": true,
+  "enable_inventory_viewer":false,
+
+  "enable_attack": true,
+  "health": false,
   "Interval_ticks": 10,
   "attack_radius": 6,
   "mob_list": [
@@ -165,45 +153,54 @@
     "pillager",
     "evoker"
   ],
+
   "enable_detect_interrupt": true,
-  "check_raid_cycleTime": 30000,
-  "health": false,
+  "check_raid_cycleTime": 60,
+
+  "enable_track":false,
+  "enable_track_log":false,
+  "track_record":3600,
+  "track_list":[
+    765
+  ],
+
   "enable_discard": true,
   "enable_discard_msg": false,
-  "discarditem_cycleTime": 10000,
+  "discarditem_cycleTime": 10,
   "stayItem_list": [
-    "totem_of_undying",
+    "emerald",
     "netherite_sword",
     "diamond_sword"
   ],
+
   "enable_exchange_logs": false,
-  "no_item_exchange_interval": 500,
-  "item_exchange_interval": 800,
+  "no_item_exchange_interval": 0.5,
+  "item_exchange_interval": 0.8,
+
   "enable_trade_announcement": false,
-  "trade_announce_cycleTime": 5000,
+  "trade_announce_cycleTime": 605,
   "enable_trade_content_cycle": true,
   "content_skip_count": 1,
   "trade_content": [
     [
       "",
       ""
-    ],
-    [
-      "",
-      ""
     ]
   ],
-  "enable_reconnect_tp": false,
-  "reconnect_tp_point": "",
+
   "enable_detect_broadcast": false,
+
   "enable_reply_msg": false,
-  "clear_reply_id_delay_time": 600000,
+  "clear_reply_id_delay_time": 600,
+  "forward_ID": "請填入要接收轉發訊息的minecraft玩家ID",
   "enable_auto_reply": false,
   "auto_reply_week": "1-7",
   "auto_reply_time": "00:00-08:00",
   "auto_reply_content": "",
+  
   "enable_discord_bot": false,
-  "dc_cmd_prefix": "!",
+  "forward_DC_ID": "請填入要接收轉發訊息的DC使用者ID",
+  "discord_cmd_prefix": "!",
   "enable_send_msg_to_channel": false,
   "directly_send_msg_to_dc": false,
   "channel_ID": "",
