@@ -76,43 +76,64 @@
                                                                              預設會開在本機port:3000上面 http://localhost:3000/
   --------------------------------------------------------------------------------------------------------------------------------
   "enable_attack": true,                                                     是否開始打怪(true:啟用 false:不啟用)
+
   "health": false,                                                           是否在後台顯示怪物當前血量訊息(true:啟用 false:不啟用)
+
   "Interval_ticks": 10,                                                      打怪間隔tick數(遊戲1 tick 約等於 0.05s)
+
   "attack_radius": 6,                                                        攻擊範圍(最大為6)會去攻擊設定距離以內的怪物
+
   "mob_list": ["witch","vindicator","vex","pillager","evoker"],              預設為突襲怪物，如果要刷其他種類的塔，可自行增減
                                                                              新增格式為:["怪物小寫名稱"] ex "zombie"，如有複數個記得增加逗號(,)隔開
   --------------------------------------------------------------------------------------------------------------------------------
   "enable_detect_interrupt": true,                                           是否偵測打怪中斷(true:啟用 false:不啟用)
                                                                              會以有沒有偵測到mob_list裡的怪物與是否有吸到經驗值來綜合判斷
+
   "check_raid_cycleTime": 60,                                                間隔多久時間偵測突襲是否中斷(秒為單位)
   --------------------------------------------------------------------------------------------------------------------------------
   "enable_track":false                                                       是否偵測效率(true:啟用 false:不啟用)
+
   "enable_track_log":false,                                                  是否記錄效率(true:啟用 false:不啟用)
+
   "track_record":3600,                                                       記錄效率的最小時間(以秒為單位)
+
   "track_list":[                                                             要記錄的物品ID(要新增物品請用","分隔)
     765                                                                      請透過 https://prismarinejs.github.io/minecraft-data/?v=1.20.1 來查詢物品ID
   ]                                                                          ex 我要新增紅石(ID:635)
                                                                                 "track_list":[765,635]
   --------------------------------------------------------------------------------------------------------------------------------
   "enable_discard": true,                                                    是否啟用丟垃圾(true:啟用 false:不啟用)
+
   "enable_discard_msg": false,                                               是否顯示丟垃圾訊息(true:啟用 false:不啟用)
+
+  "enable_stay_totem":false,                                                 是否要保留一組圖騰(true:啟用 false:不啟用)
+
+  "enable_auto_stack_totem":false,                                           是否自動疊加圖騰(會打腳下的方塊1.5秒)(true:啟用 false:不啟用)
+
+  "enable_totem_notifier":false,                                             是否開啟圖騰數量警示(低於5個時與進等待室時會觸發)(true:啟用 false:不啟用)
+
   "discarditem_cycleTime": 10,                                               間隔多久時間丟垃圾(以秒為單位)
+
   "stayItem_list": ["emerald","netherite_sword","diamond_sword"],            bot身上留存的物品
                                                                              如想新增[牛排]，格式如下:
                                                                              ["XXX","XXX","XXX","cooked_beef"]
-                                                                             預設會保留一組圖騰，會自動堆疊圖騰(會打腳下的方塊1秒)
-                                                                             若塔型不適合，請事先丟一組圖騰給bot
   --------------------------------------------------------------------------------------------------------------------------------
   "enable_exchange_logs": false,                                             是否紀錄物品兌換紀錄(true:啟用 false:不啟用)
+
   "no_item_exchange_interval": 0.5,                                          無物品的兌換間隔(以秒為單位)
+
   "item_exchange_interval": 0.8,                                             有物品的兌換間隔(以秒為單位)
   --------------------------------------------------------------------------------------------------------------------------------                                             
   "enable_trade_announcement": false,                                        是否啟用交易頻道宣傳(true:啟用 false:不啟用)
+
   "trade_announce_cycleTime": 605,                                           宣傳間隔時間(以秒為單位)
+
   "enable_trade_content_cycle": true,                                        是否啟用宣傳訊息循環放送(true:啟用 false:不啟用)
                                                                              使用前提:["enable_trade_announcement":true] 
+
   "content_skip_count": 1,                                                   第1則訊息隔幾次放送1次，如需正常循環，請設定為1
-                                                                             使用前提:["enable_trade_content_cycle":true] 
+                                                                             使用前提:["enable_trade_content_cycle":true]
+ 
   "trade_content": [["",""],["",""]],                                        訊息內容(記得打上前綴符號 !@$%) 
                                                                              如需新增宣傳訊息，請輸入:
                                                                              [["$/warp XXXXX 專業的花店","$/warp XXXXX 賣盒裝染料"],["$/warp XXXXX 收綠寶","$/warp XXXXX 賣村"]......]
@@ -122,23 +143,35 @@
   --------------------------------------------------------------------------------------------------------------------------------
   "enable_reply_msg": false,                                                 是否能夠回覆訊息(開:true 關:false)
                                                                              [設為false即無法接收指令]
+
   "clear_reply_id_delay_time": 600,                                          清除回覆訊息的ID(以秒為單位)
+
   "forward_ID":"請填入要接收轉發訊息的minecraft玩家ID",                        訊息轉發對象的Minecraft ID
                                                                              [如"enable_reply_msg": true，則一定要設定]
+
   "enable_auto_reply": true,                                                 是否啟用自動回覆(開:true 關:false)
-                                                                             使用前提:["enable_reply_msg":true]              
+                                                                             使用前提:["enable_reply_msg":true]
+              
   "auto_reply_week": "1-7",                                                  自動回覆週次
+
   "auto_reply_time": "00:00-08:00",                                          自動回覆時間(可跨日)(數字須補0)
                                                                              ex 23:00-08:00
+
   "auto_reply_content": "",                                                  自動回覆的訊息
   --------------------------------------------------------------------------------------------------------------------------------
   "enable_discord_bot": false,                                               是否啟用DC機器人(開:true 關:false)
+
   "forward_DC_ID": "請填入要接收轉發訊息的DC使用者ID",                         訊息轉發對象的discord數字ID(需開啟discord開發者模式獲取)
+
   "dc_cmd_prefix": "!",                                                      DC指令前綴詞(僅支援[cmd 指令])(可透過指令私訊bot自己來控制bot)
+
   "enable_send_msg_to_channel": false,                                       是否轉發訊息至DC頻道(開:true 關:false) (true:頻道 false:私訊)
+
   "directly_send_msg_to_dc": false,                                          是否直接轉發訊息至DC(不偵測轉發ID是否在線)(開:true 關:false)
                                                                              使用前提:["enable_reply_msg":true 跟 "enable_disord_bot":true]
+
   "channel_ID": "",                                                          頻道ID(需開啟discord開發者模式獲取)(如需傳送至DC頻道，一定要設定)
+
   "bot_token": ""                                                            DC bot的token(如需使用DC bot，一定要設定)
 }
 如格式已經跑掉，請複製以下文字並覆蓋settings.json裡的所有內容後，重新輸入
@@ -169,6 +202,9 @@
 
   "enable_discard": true,
   "enable_discard_msg": false,
+  "enable_stay_totem":false,
+  "enable_auto_stack_totem":false,
+  "enable_totem_notifier":false,
   "discarditem_cycleTime": 10,
   "stayItem_list": [
     "emerald",
@@ -194,20 +230,20 @@
   "enable_detect_broadcast": false,
 
   "enable_reply_msg": false,
+  "forward_ID": "請填入要接收轉發訊息的minecraft玩家ID(\"enable_reply_msg\":true 就需要填寫)",
   "clear_reply_id_delay_time": 600,
-  "forward_ID": "請填入要接收轉發訊息的minecraft玩家ID",
   "enable_auto_reply": false,
   "auto_reply_week": "1-7",
   "auto_reply_time": "00:00-08:00",
   "auto_reply_content": "",
   
   "enable_discord_bot": false,
-  "forward_DC_ID": "請填入要接收轉發訊息的DC使用者ID",
+  "forward_DC_ID": "請填入要接收轉發訊息的DC使用者ID(\"enable_discord_bot\":true 就需要填寫)",
   "discord_cmd_prefix": "!",
   "enable_send_msg_to_channel": false,
   "directly_send_msg_to_dc": false,
-  "channel_ID": "",
-  "bot_token": ""
+  "channel_ID": "\"enable_send_msg_to_channel\":true 就需要填寫",
+  "bot_token": "\"enable_discord_bot\":true 就需要填寫"
 }
 ```
 ### DC機器人使用說明:
