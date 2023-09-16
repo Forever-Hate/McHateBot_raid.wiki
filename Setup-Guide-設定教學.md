@@ -24,6 +24,7 @@
 /m <BotID> about             關於作者
 /m <BotID> cmd <文字或指令>   透過bot發送訊息或指令
 /m <BotID> currentlog [編號] 顯示當前時間段的統計表(於console)
+/m <BotID> cancelpay         取消轉帳(僅限跨分流轉帳)
 /m <BotID> equip             裝備裝備(全身護甲(鞘翅也可)+劍)
 /m <BotID> exit              關閉bot
 /m <BotID> exp               查詢當前bot持有經驗
@@ -32,6 +33,9 @@
 /m <BotID> fulllog           顯示所有時間的統計表(於console)
 /m <BotID> help              獲取指令幫助
 /m <BotID> item <座標>       查詢兌換次數
+/m <BotID> money             查詢目前bot帳戶餘額
+/m <BotID> pay <ID> <$> [理由] 轉帳給指定玩家
+/m <BotID> payall/payAll [ID] 轉帳所有錢給指定玩家(預設為下指令的玩家)
 /m <BotID> stop              停止兌換物品
 /m <BotID> switch            切換宣傳文字
 /m <BotID> throw             丟掉所有物品(不包含身上護甲)
@@ -72,8 +76,11 @@
 ### settings.json:
 ```
 {
-  "enable_inventory_viewer":false,                                           是否能夠透過網頁查看bot身上物品(true:啟用 false:不啟用)
+  "enable_inventory_viewer": false,                                          是否能夠透過網頁查看bot身上物品(true:啟用 false:不啟用)
                                                                              預設會開在本機port:3000上面 http://localhost:3000/
+
+  "enable_detect_broadcast": false,                                          是否開啟偵測領地宣傳(開:true 關:false)
+                                                                             [領地主人須為白名單成員][會將宣傳內容通知至轉發ID及DC]
   --------------------------------------------------------------------------------------------------------------------------------
   "enable_attack": true,                                                     是否開始打怪(true:啟用 false:不啟用)
 
@@ -97,10 +104,9 @@
 
   "track_record":3600,                                                       記錄效率的最小時間(以秒為單位)
 
-  "track_list":[                                                             要記錄的物品ID(要新增物品請用","分隔)
-    765                                                                      請透過 https://prismarinejs.github.io/minecraft-data/?v=1.20.1 來查詢物品ID
-  ]                                                                          ex 我要新增紅石(ID:635)
-                                                                                "track_list":[765,635]
+  "track_list":[                                                             要記錄的物品(要新增物品請用","分隔)
+    "emerald"                                                                ex 我要新增紅石
+  ]                                                                            "track_list":["emerald","redstone"]
   --------------------------------------------------------------------------------------------------------------------------------
   "enable_discard": true,                                                    是否啟用丟垃圾(true:啟用 false:不啟用)
 
@@ -138,16 +144,17 @@
                                                                              如需新增宣傳訊息，請輸入:
                                                                              [["$/warp XXXXX 專業的花店","$/warp XXXXX 賣盒裝染料"],["$/warp XXXXX 收綠寶","$/warp XXXXX 賣村"]......]
   --------------------------------------------------------------------------------------------------------------------------------
-  "enable_detect_broadcast": false,                                          是否開啟偵測領地宣傳(開:true 關:false)
-                                                                             [領地主人須為白名單成員][會將宣傳內容通知至轉發ID及DC]
+  "enable_pay_log":false,                                                    是否紀錄轉帳金額(開:true 關:false)
+  
+  "transfer_interval":15,                                                    跨分流轉帳等待時間(以秒為單位)
   --------------------------------------------------------------------------------------------------------------------------------
   "enable_reply_msg": false,                                                 是否能夠回覆訊息(開:true 關:false)
                                                                              [設為false即無法接收指令]
 
-  "clear_reply_id_delay_time": 600,                                          清除回覆訊息的ID(以秒為單位)
-
   "forward_ID":"請填入要接收轉發訊息的minecraft玩家ID",                        訊息轉發對象的Minecraft ID
                                                                              [如"enable_reply_msg": true，則一定要設定]
+
+  "clear_reply_id_delay_time": 600,                                          清除回覆訊息的ID(以秒為單位)
 
   "enable_auto_reply": true,                                                 是否啟用自動回覆(開:true 關:false)
                                                                              使用前提:["enable_reply_msg":true]
@@ -163,20 +170,23 @@
 
   "forward_DC_ID": "請填入要接收轉發訊息的DC使用者ID",                         訊息轉發對象的discord數字ID(需開啟discord開發者模式獲取)
 
-  "dc_cmd_prefix": "!",                                                      DC指令前綴詞(僅支援[cmd 指令])(可透過指令私訊bot自己來控制bot)
-
   "enable_send_msg_to_channel": false,                                       是否轉發訊息至DC頻道(開:true 關:false) (true:頻道 false:私訊)
 
   "directly_send_msg_to_dc": false,                                          是否直接轉發訊息至DC(不偵測轉發ID是否在線)(開:true 關:false)
                                                                              使用前提:["enable_reply_msg":true 跟 "enable_disord_bot":true]
 
-  "channel_ID": "",                                                          頻道ID(需開啟discord開發者模式獲取)(如需傳送至DC頻道，一定要設定)
+  "channel_ID": "enable_send_msg_to_channel:true 就需要填寫",                 頻道ID(需開啟discord開發者模式獲取)
+  
+  "enable_slash_command":false,                                              是否註冊DC應用程式(/)指令(開:true 關:false)
 
-  "bot_token": ""                                                            DC bot的token(如需使用DC bot，一定要設定)
+  "bot_application_ID":"enable_slash_command:true 就需要填寫",                bot的使用者ID(需開啟discord開發者模式獲取)
+
+  "bot_token": "enable_discord_bot:true 就需要填寫"                           DC bot的token
 }
 如格式已經跑掉，請複製以下文字並覆蓋settings.json裡的所有內容後，重新輸入
 {
   "enable_inventory_viewer":false,
+  "enable_detect_broadcast": false,
 
   "enable_attack": true,
   "health": false,
@@ -197,7 +207,7 @@
   "enable_track_log":false,
   "track_record":3600,
   "track_list":[
-    765
+    "emerald"
   ],
 
   "enable_discard": true,
@@ -227,10 +237,11 @@
     ]
   ],
 
-  "enable_detect_broadcast": false,
+  "enable_pay_log":false,
+  "transfer_interval":15,
 
   "enable_reply_msg": false,
-  "forward_ID": "請填入要接收轉發訊息的minecraft玩家ID(\"enable_reply_msg\":true 就需要填寫)",
+  "forward_ID": "請填入要接收轉發訊息的minecraft玩家ID(enable_reply_msg:true 就需要填寫)",
   "clear_reply_id_delay_time": 600,
   "enable_auto_reply": false,
   "auto_reply_week": "1-7",
@@ -238,12 +249,13 @@
   "auto_reply_content": "",
   
   "enable_discord_bot": false,
-  "forward_DC_ID": "請填入要接收轉發訊息的DC使用者ID(\"enable_discord_bot\":true 就需要填寫)",
-  "discord_cmd_prefix": "!",
+  "forward_DC_ID": "請填入要接收轉發訊息的DC使用者ID(enable_discord_bot:true 就需要填寫)",
   "enable_send_msg_to_channel": false,
   "directly_send_msg_to_dc": false,
-  "channel_ID": "\"enable_send_msg_to_channel\":true 就需要填寫",
-  "bot_token": "\"enable_discord_bot\":true 就需要填寫"
+  "channel_ID": "enable_send_msg_to_channel:true 就需要填寫",
+  "enable_slash_command":false,
+  "bot_application_ID":"enable_slash_command:true 就需要填寫",
+  "bot_token": "enable_discord_bot:true 就需要填寫"
 }
 ```
 ### DC機器人使用說明:
