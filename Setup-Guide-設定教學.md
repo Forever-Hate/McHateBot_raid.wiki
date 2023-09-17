@@ -265,15 +265,22 @@
 ```
 參考連結:[Discord bot設定](https://hackmd.io/NgohCUS9SPK5obC_RASDzg)
 -----
-1.將"enable_discord_bot"設定為true
-2.將參考連結內"Discord bot 建置的第5點"取得的token，填入bot_token裡面(將 [enable_discord_bot:true 就需要填寫] 字串覆蓋)
-3.將參考連結內"取得Discord 使用者ID"取得的使用者ID，填入forward_DC_ID裡面(將 [請填入要接收轉發訊息的DC使用者ID(enable_discord_bot:true 就需要填寫)] 字串覆蓋)
+1.將"enable_discord_bot"後面的 [false] 修改為 [true]
+
+2.將參考連結內"Discord bot 建置的第5點"取得的token，填入bot_token裡面
+  (將 [enable_discord_bot:true 就需要填寫] 字串覆蓋)
+
+
+3.將參考連結內"取得Discord 使用者ID(需開啟開發者模式)"取得的使用者ID，填入forward_DC_ID裡面
+  (將 [請填入要接收轉發訊息的DC使用者ID(enable_discord_bot:true 就需要填寫)] 字串覆蓋)
 -----
 如需啟用應用程式指令，請將 enable_slash_command 後面的 [false] 修改為 [true]
+
 1.將參考連結內"取得Discord Bot Application ID(需開啟開發者模式)"取得的Application ID，填入bot_application_ID裡面
   (將 [enable_slash_command:true 就需要填寫] 字串覆蓋)
 -----
 如希望將訊息轉發至文字頻道(預設為私訊)，請將 enable_send_msg_to_channel 後面的 [false] 修改為 [true]
+
 1. 將參考連結內"取得Discord文字頻道ID(需開啟開發者模式)"取得的文字頻道 ID，填入channel_ID裡面
    (將 [enable_send_msg_to_channel:true 就需要填寫] 字串覆蓋)
 -----
