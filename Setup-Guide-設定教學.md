@@ -80,6 +80,7 @@
 {
   "enable_inventory_viewer": false,                                          是否能夠透過網頁查看bot身上物品(true:啟用 false:不啟用)
                                                                              預設會開在本機port:3000上面 http://localhost:3000/
+                                                                             如需使用兌換功能的，請不要開啟此功能，會造成閃退
 
   "enable_detect_broadcast": false,                                          是否開啟偵測領地宣傳(開:true 關:false)
                                                                              [領地主人須為白名單成員][會將宣傳內容通知至轉發ID及DC]
