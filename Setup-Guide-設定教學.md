@@ -1,18 +1,20 @@
-## 重要!!!此wiki以最新版本為主
+## 重要!!!此wiki以最新版本為主(每個細節都很重要，請有耐心的看完)
 ## 請事先準備好1隻正版帳號，並且看完此wiki，設定bot完成後，帳號下線<br>
-## 重要!!!重要!!!重要!!!一定要看完此wiki
+
 ### 操作說明:
 ```
-1.請先使用記事本軟體(notepad++或其他軟體)開啟[config.json]
-2.依照上面的指示依序填入對應的資料(如不會填寫，下面有詳細介紹，記得要存檔)
-3.開啟[McHateBot]
+1.使用記事本軟體(notepad++或其他軟體)開啟[config.json]
+2.依照下面config.json設定檔的介紹完成設定
+3.使用記事本軟體(notepad++或其他軟體)開啟[settings.json]
+4.依照下面settings.json設定檔的介紹開啟或關閉所需的功能
+5.開啟[McHateBot]主程式(windows為exe)
 ----------------(以下microsoft認證須看)-------------------
-4.第1次啟動[McHateBot]時，會需要認證，所以開啟後前往https://www.microsoft.com/link並登入帳戶
-5.依照黑窗上面的認證碼輸入至網站
-6.並點選同意後即可關閉網頁
-7.重啟McHateBot即可使用
+6.第1次啟動[McHateBot]時，會需要認證，所以開啟後前往https://www.microsoft.com/link並登入帳戶
+7.依照黑窗上面的認證碼輸入至網站
+8.並點選同意後即可關閉網頁
+9.應該能夠看到bot已成功登入伺服器
 ---------(以下可能已經microsoft認證過後的須看)-------------
-4.如果黑窗沒有出現上面的連結的話，恭喜你無須再認證了，可以繼續使用
+6.如果黑窗沒有出現上面的連結的話，恭喜你無須再認證了，可以繼續使用
 ```
 ### 指令說明:
 ```
@@ -260,37 +262,21 @@
 ```
 ### DC機器人使用說明:
 ```
-一.建立機器人:
-  1.首先進入此網站https://discord.com/developers/applications
-  2.登入後，按下右上角的[New Application]建立新的應用
-  3.輸入想要的名稱後，按下建立
-  4.左方欄位點選[bot]後，點選[新增bot]
-  5.完成
-
-二.取得機器人的token:
-  1.建立bot完成後，點選畫面token下方的複製即可取得
-
-三.取得DC用戶的數字ID:
-  1.請先開啟DC開發者模式(使用者設定-->應用程式設定區塊-->進階-->開啟開發者模式)
-  2.對著文字頻道的自己按右鍵，點選[複製ID]，即可取得DC數字ID
-
-四.取得頻道的數字ID:
-  1.請先開啟DC開發者模式(使用者設定-->應用程式設定區塊-->進階-->開啟開發者模式)
-  2.對著文字頻道按右鍵，點選[複製ID]，即可取得頻道數字ID
-
-五.邀請bot至伺服器:
-  1.建立完bot後，切換至OAuth2--->URL Generator
-  2.在SCOPES選單中，勾選bot
-  3.複製下面的網址至網頁
-  4.將bot邀請至指定伺服器
-  5.完成
-
-六.使用:
-  1.將"enable_discord_bot"設定為true
-  2.將取得的token填入"bot_token"
-  3.將要轉發的DC_ID填入
-  4.記得要將bot邀請至1個伺服器中
-  5.開啟[McHateBot]
+參考連結:[Discord bot設定](https://hackmd.io/NgohCUS9SPK5obC_RASDzg)
+-----
+1.將"enable_discord_bot"設定為true
+2.將參考連結內"Discord bot 建置的第5點"取得的token，填入bot_token裡面(將 [enable_discord_bot:true 就需要填寫] 字串覆蓋)
+3.將參考連結內"取得Discord 使用者ID"取得的使用者ID，填入forward_DC_ID裡面(將 [請填入要接收轉發訊息的DC使用者ID(enable_discord_bot:true 就需要填寫)] 字串覆蓋)
+-----
+如需啟用應用程式指令，請將 enable_slash_command 後面的 [false] 修改為 [true]
+1.將參考連結內"取得Discord Bot Application ID(需開啟開發者模式)"取得的Application ID，填入bot_application_ID裡面
+  (將 [enable_slash_command:true 就需要填寫] 字串覆蓋)
+-----
+如希望將訊息轉發至文字頻道(預設為私訊)，請將 enable_send_msg_to_channel 後面的 [false] 修改為 [true]
+1. 將參考連結內"取得Discord文字頻道ID(需開啟開發者模式)"取得的文字頻道 ID，填入channel_ID裡面
+   (將 [enable_send_msg_to_channel:true 就需要填寫] 字串覆蓋)
+-----
+完成設定
 ```
 
 ### 免責聲明:
