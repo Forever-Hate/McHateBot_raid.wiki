@@ -25,7 +25,7 @@
 /tpahere <BotID>             將bot傳送至您的所在位置
 /m <BotID> about             關於作者
 /m <BotID> cmd <文字或指令>   透過bot發送訊息或指令
-/m <BotID> currentlog [編號] 顯示當前時間段的統計表(於console)
+/m <BotID> currentlog [編號] 顯示當前時間段的統計表(於console) 編號為:1~25
 /m <BotID> cancelpay         取消轉帳(僅限跨分流轉帳)
 /m <BotID> equip             裝備裝備(全身護甲(鞘翅也可)+劍)
 /m <BotID> exit              關閉bot
@@ -51,7 +51,6 @@
   "ip": "jp.mcfallout.net",                 伺服器IP:
   "port": -1,                               port:預設為-1，表示未定義port，如需要帶入port可自行填入
   "username": "",                           Minecraft帳號:請填入任意英數字(如"auth":"offline"，則該欄為使用者名稱)
-  "password": "",                           Minecraft密碼:請保持預設
   "version":"1.20.1",                       版本:請跟隨伺服器版本進行更改
   "auth": "microsoft",                      驗證方式:請保持預設，如果該伺服器有關閉正版驗證，可填 offline
   "language": "zh-tw",                      語言:
@@ -61,19 +60,7 @@
                                             指令白名單: 誰能夠操控此bot
                                             如需開給多人權限，請輸入["ID1","ID2","ID3"....]
 }
-如格式已經跑掉，請複製以下文字並覆蓋config.json裡的所有內容後，重新輸入
-{
-  "ip": "jp.mcfallout.net",
-  "port": -1,
-  "username": "",
-  "password": "",
-  "version":"1.20.1",
-  "auth": "microsoft",
-  "language": "zh-tw",
-  "whitelist": [
-    "請填入minecraft白名單玩家ID(非bot本身玩家ID，看哪個玩家能夠下指令)"
-  ]
-}
+
 ```
 ### settings.json:
 ```
@@ -171,7 +158,9 @@
   --------------------------------------------------------------------------------------------------------------------------------
   "enable_discord_bot": false,                                               是否啟用DC機器人(開:true 關:false)
 
-  "forward_DC_ID": "請填入要接收轉發訊息的DC使用者ID",                         訊息轉發對象的discord數字ID(需開啟discord開發者模式獲取)
+  "forward_DC_ID": ["請填入要接收轉發訊息的DC使用者ID"],                       訊息轉發對象的discord數字ID(需開啟discord開發者模式獲取)
+                                                                             如需開給多人DC BOT指令權限，請輸入["ID1","ID2","ID3"....]
+                                                                             轉發訊息的對象為[第一個ID]
 
   "enable_send_msg_to_channel": false,                                       是否轉發訊息至DC頻道(開:true 關:false) (true:頻道 false:私訊)
 
@@ -180,85 +169,15 @@
 
   "channel_ID": "enable_send_msg_to_channel:true 就需要填寫",                 頻道ID(需開啟discord開發者模式獲取)
   
+  "embed_thumbnail_url":"https://static.wikia.nocookie.net/minecraft_gamepedia/images/a/a9/Emerald_Ore_JE4_BE3.png",
+                                                                             拾取物品一覽表的縮圖圖源，請填入能夠連到圖片的網址
+                                                                             (imgur、網址結尾為圖片等等)
+  
   "enable_slash_command":false,                                              是否註冊DC應用程式(/)指令(開:true 關:false)
 
   "bot_application_ID":"enable_slash_command:true 就需要填寫",                bot的使用者ID(需開啟discord開發者模式獲取)
 
   "bot_token": "enable_discord_bot:true 就需要填寫"                           DC bot的token
-}
-如格式已經跑掉，請複製以下文字並覆蓋settings.json裡的所有內容後，重新輸入
-{
-  "enable_inventory_viewer":false,
-  "enable_detect_broadcast": false,
-
-  "enable_attack": true,
-  "health": false,
-  "Interval_ticks": 10,
-  "attack_radius": 6,
-  "mob_list": [
-    "witch",
-    "vindicator",
-    "vex",
-    "pillager",
-    "evoker"
-  ],
-
-  "enable_detect_interrupt": true,
-  "check_raid_cycleTime": 60,
-
-  "enable_track":false,
-  "enable_track_log":false,
-  "track_record":3600,
-  "track_list":[
-    "emerald"
-  ],
-
-  "enable_discard": true,
-  "enable_discard_msg": false,
-  "enable_stay_totem":false,
-  "enable_auto_stack_totem":false,
-  "enable_totem_notifier":false,
-  "discarditem_cycleTime": 10,
-  "stayItem_list": [
-    "emerald",
-    "netherite_sword",
-    "diamond_sword"
-  ],
-
-  "enable_exchange_logs": false,
-  "no_item_exchange_interval": 0.5,
-  "item_exchange_interval": 0.8,
-
-  "enable_trade_announcement": false,
-  "trade_announce_cycleTime": 605,
-  "enable_trade_content_cycle": true,
-  "content_skip_count": 1,
-  "trade_content": [
-    [
-      "",
-      ""
-    ]
-  ],
-
-  "enable_pay_log":false,
-  "transfer_interval":15,
-
-  "enable_reply_msg": false,
-  "forward_ID": "請填入要接收轉發訊息的minecraft玩家ID(enable_reply_msg:true 就需要填寫)",
-  "clear_reply_id_delay_time": 600,
-  "enable_auto_reply": false,
-  "auto_reply_week": "1-7",
-  "auto_reply_time": "00:00-08:00",
-  "auto_reply_content": "",
-  
-  "enable_discord_bot": false,
-  "forward_DC_ID": "請填入要接收轉發訊息的DC使用者ID(enable_discord_bot:true 就需要填寫)",
-  "enable_send_msg_to_channel": false,
-  "directly_send_msg_to_dc": false,
-  "channel_ID": "enable_send_msg_to_channel:true 就需要填寫",
-  "enable_slash_command":false,
-  "bot_application_ID":"enable_slash_command:true 就需要填寫",
-  "bot_token": "enable_discord_bot:true 就需要填寫"
 }
 ```
 ### DC機器人使用說明:
