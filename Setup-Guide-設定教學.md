@@ -65,18 +65,15 @@
 ### settings.json:
 ```
 {
-  "enable_inventory_viewer": false,                                          是否能夠透過網頁查看bot身上物品(true:啟用 false:不啟用)
-                                                                             預設會開在本機port:3000上面 http://localhost:3000/
-                                                                             如需使用兌換功能的，請不要開啟此功能，會造成閃退
 
   "enable_detect_broadcast": false,                                          是否開啟偵測領地宣傳(開:true 關:false)
                                                                              [領地主人須為白名單成員][會將宣傳內容通知至轉發ID及DC]
   --------------------------------------------------------------------------------------------------------------------------------
   "enable_attack": true,                                                     是否開始打怪(true:啟用 false:不啟用)
 
-  "health": false,                                                           是否在後台顯示怪物當前血量訊息(true:啟用 false:不啟用)
+  "enable_display_health": false,                                            是否在後台顯示怪物當前血量訊息(true:啟用 false:不啟用)
 
-  "Interval_ticks": 10,                                                      打怪間隔tick數(遊戲1 tick 約等於 0.05s)
+  "interval_ticks": 10,                                                      打怪間隔tick數(遊戲1 tick 約等於 0.05s)
 
   "attack_radius": 6,                                                        攻擊範圍(最大為6)會去攻擊設定距離以內的怪物
 
@@ -86,7 +83,7 @@
   "enable_detect_interrupt": true,                                           是否偵測打怪中斷(true:啟用 false:不啟用)
                                                                              會以有沒有偵測到mob_list裡的怪物與是否有吸到經驗值來綜合判斷
 
-  "check_raid_cycleTime": 60,                                                間隔多久時間偵測突襲是否中斷(秒為單位)
+  "check_raid_interval": 60,                                                 間隔多久時間偵測突襲是否中斷(秒為單位)
   --------------------------------------------------------------------------------------------------------------------------------
   "enable_track":false                                                       是否偵測效率(true:啟用 false:不啟用)
 
@@ -108,7 +105,7 @@
 
   "enable_totem_notifier":false,                                             是否開啟圖騰數量警示(低於5個時與進等待室時會觸發)(true:啟用 false:不啟用)
 
-  "discarditem_cycleTime": 10,                                               間隔多久時間丟垃圾(以秒為單位)
+  "discarditem_interval": 10,                                                間隔多久時間丟垃圾(以秒為單位)
 
   "stayItem_list": ["emerald","netherite_sword","diamond_sword"],            bot身上留存的物品
                                                                              如想新增[牛排]，格式如下:
@@ -120,9 +117,9 @@
 
   "item_exchange_interval": 0.8,                                             有物品的兌換間隔(以秒為單位)
   --------------------------------------------------------------------------------------------------------------------------------                                             
-  "enable_trade_announcement": false,                                        是否啟用交易頻道宣傳(true:啟用 false:不啟用)
+  "enable_trade_announce": false,                                            是否啟用交易頻道宣傳(true:啟用 false:不啟用)
 
-  "trade_announce_cycleTime": 605,                                           宣傳間隔時間(以秒為單位)
+  "trade_announce_interval": 605,                                            宣傳間隔時間(以秒為單位)
 
   "enable_trade_content_cycle": true,                                        是否啟用宣傳訊息循環放送(true:啟用 false:不啟用)
                                                                              使用前提:["enable_trade_announcement":true] 
@@ -144,7 +141,7 @@
   "forward_ID":"請填入要接收轉發訊息的minecraft玩家ID",                        訊息轉發對象的Minecraft ID
                                                                              [如"enable_reply_msg": true，則一定要設定]
 
-  "clear_reply_id_delay_time": 600,                                          清除回覆訊息的ID(以秒為單位)
+  "clear_reply_id_interval": 600,                                            清除回覆訊息的ID(以秒為單位)
 
   "enable_auto_reply": true,                                                 是否啟用自動回覆(開:true 關:false)
                                                                              使用前提:["enable_reply_msg":true]
